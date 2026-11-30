@@ -17,6 +17,7 @@ import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -27,6 +28,9 @@ public class FrReports extends javax.swing.JFrame {
 
     private final ReportController reportController = new ReportController();
     private YearMonth selectedMonth = YearMonth.now();
+
+    private JFrame tasksReportScreen;
+    private JFrame projectsReportScreen;
 
     public FrReports() {
         initComponents();
@@ -62,6 +66,29 @@ public class FrReports extends javax.swing.JFrame {
         }
     }
 
+    private boolean isClosed(JFrame screen) {
+        if (screen == null) {
+            return true;
+        }
+        return !screen.isDisplayable();
+    }
+
+    private void showScreen(JFrame screen) {
+        screen.setVisible(true);
+        screen.toFront();
+    }
+
+    @Override
+    public void dispose() {
+        JFrame[] screens = {tasksReportScreen, projectsReportScreen};
+
+        for (int i = 0; i < screens.length; i++) {
+            if (screens[i] != null) {
+                screens[i].dispose();
+            }
+        }
+        super.dispose();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -77,6 +104,8 @@ public class FrReports extends javax.swing.JFrame {
         btnPreviousMonth1 = new javax.swing.JButton();
         scrHours = new javax.swing.JScrollPane();
         tblHours = new javax.swing.JTable();
+        btnTasksReport = new javax.swing.JButton();
+        btnProjectsReport = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -127,6 +156,20 @@ public class FrReports extends javax.swing.JFrame {
         });
         scrHours.setViewportView(tblHours);
 
+        btnTasksReport.setText("Tasks by employee");
+        btnTasksReport.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTasksReportActionPerformed(evt);
+            }
+        });
+
+        btnProjectsReport.setText("Projects by status");
+        btnProjectsReport.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnProjectsReportActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -145,6 +188,12 @@ public class FrReports extends javax.swing.JFrame {
                                 .addComponent(btnNextMonth))))
                     .addComponent(scrHours))
                 .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnTasksReport)
+                .addGap(18, 18, 18)
+                .addComponent(btnProjectsReport)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -157,8 +206,12 @@ public class FrReports extends javax.swing.JFrame {
                     .addComponent(btnPreviousMonth1)
                     .addComponent(lblMonth))
                 .addGap(18, 18, 18)
-                .addComponent(scrHours, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(scrHours, javax.swing.GroupLayout.PREFERRED_SIZE, 319, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTasksReport)
+                    .addComponent(btnProjectsReport))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
         pack();
@@ -174,6 +227,22 @@ public class FrReports extends javax.swing.JFrame {
         loadReport();// TODO add your handling code here:
     }//GEN-LAST:event_btnNextMonthActionPerformed
 
+    private void btnTasksReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTasksReportActionPerformed
+        if (isClosed(tasksReportScreen)) {
+            tasksReportScreen = new FrTasksReport();
+            tasksReportScreen.setLocationRelativeTo(this);
+        }
+        showScreen(tasksReportScreen);// TODO add your handling code here:
+    }//GEN-LAST:event_btnTasksReportActionPerformed
+
+    private void btnProjectsReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProjectsReportActionPerformed
+        if (isClosed(projectsReportScreen)) {
+            projectsReportScreen = new FrProjectsReport();
+            projectsReportScreen.setLocationRelativeTo(this);
+        }
+        showScreen(projectsReportScreen);// TODO add your handling code here:
+    }//GEN-LAST:event_btnProjectsReportActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -181,6 +250,8 @@ public class FrReports extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnNextMonth;
     private javax.swing.JButton btnPreviousMonth1;
+    private javax.swing.JButton btnProjectsReport;
+    private javax.swing.JButton btnTasksReport;
     private javax.swing.JLabel lblMonth;
     private javax.swing.JLabel lblTitleReports;
     private javax.swing.JScrollPane scrHours;

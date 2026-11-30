@@ -8,11 +8,17 @@ package com.mycompany.cpoint.controller;
  *
  * @author Rangel
  */
+import com.mycompany.cpoint.dao.ProjectDAO;
+import com.mycompany.cpoint.dao.TaskDAO;
 import com.mycompany.cpoint.dao.TimeRecordDAO;
 import com.mycompany.cpoint.dao.UserDAO;
 import com.mycompany.cpoint.exception.DatabaseException;
+import com.mycompany.cpoint.model.EmployeeTaskSummary;
 import com.mycompany.cpoint.model.HoursSummary;
+import com.mycompany.cpoint.model.Project;
+import com.mycompany.cpoint.model.ProjectStatusSummary;
 import com.mycompany.cpoint.model.RecordType;
+import com.mycompany.cpoint.model.Task;
 import com.mycompany.cpoint.model.TimeRecord;
 import com.mycompany.cpoint.model.User;
 import java.time.DayOfWeek;
@@ -28,8 +34,14 @@ public class ReportController {
     private static final int WORKDAYS_PER_WEEK = 5;
     private static final int MINUTES_PER_HOUR = 60;
 
+    private static final String NOT_STARTED = "Not started";
+    private static final String IN_PROGRESS = "In progress";
+    private static final String COMPLETED = "Completed";
+
     private final UserDAO userDAO = new UserDAO();
     private final TimeRecordDAO timeRecordDAO = new TimeRecordDAO();
+    private final TaskDAO taskDAO = new TaskDAO();
+    private final ProjectDAO projectDAO = new ProjectDAO();
 
     public List<HoursSummary> buildMonthlyHoursReport(YearMonth month) throws DatabaseException {
         LocalDateTime start = month.atDay(1).atStartOfDay();
@@ -88,5 +100,54 @@ public class ReportController {
             }
         }
         return workedMinutes;
+    }
+
+    public List<EmployeeTaskSummary> buildTasksByEmployeeReport() throws DatabaseException {
+        List<User> users = userDAO.findAll();
+        List<Task> tasks = taskDAO.findAll();
+
+        List<EmployeeTaskSummary> report = new ArrayList<>();
+        for (int i = 0; i < users.size(); i++) {
+            User user = users.get(i);
+            int notStarted = 0;
+            int inProgress = 0;
+            int completed = 0;
+
+            for (int j = 0; j < tasks.size(); j++) {
+                Task task = tasks.get(j);
+                if (task.getMembers().contains(user)) {
+                    if (NOT_STARTED.equals(task.getState())) {
+                        notStarted++;
+                    } else if (IN_PROGRESS.equals(task.getState())) {
+                        inProgress++;
+                    } else if (COMPLETED.equals(task.getState())) {
+                        completed++;
+                    }
+                }
+            }
+
+            report.add(new EmployeeTaskSummary(user, notStarted, inProgress, completed));
+        }
+        return report;
+    }
+
+    public List<ProjectStatusSummary> buildProjectsByStatusReport() throws DatabaseException {
+        List<Project> projects = projectDAO.findAll();
+        String[] statuses = {NOT_STARTED, IN_PROGRESS, COMPLETED};
+
+        List<ProjectStatusSummary> report = new ArrayList<>();
+        for (int i = 0; i < statuses.length; i++) {
+            List<String> projectNames = new ArrayList<>();
+
+            for (int j = 0; j < projects.size(); j++) {
+                Project project = projects.get(j);
+                if (statuses[i].equals(project.getStatus())) {
+                    projectNames.add(project.getName());
+                }
+            }
+
+            report.add(new ProjectStatusSummary(statuses[i], projectNames));
+        }
+        return report;
     }
 }
