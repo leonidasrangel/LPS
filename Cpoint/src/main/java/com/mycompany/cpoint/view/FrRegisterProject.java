@@ -80,7 +80,8 @@ public class FrRegisterProject extends javax.swing.JFrame {
                 project.getDescription(),
                 formatDate(project.getStartDate()),
                 formatDate(project.getEndDate()),
-                membersToText(project.getMembers())
+                membersToText(project.getMembers()),
+                project.getStatus()
             });
         }
     }
@@ -109,6 +110,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
         txtDescriptionProject.setText("");
         txtStartDate.setText("");
         txtEndDate.setText("");
+        bgStatus.clearSelection();
         cmbUsers.setSelectedIndex(-1);
         selectedMembers.clear();
     }
@@ -118,6 +120,9 @@ public class FrRegisterProject extends javax.swing.JFrame {
         txtDescriptionProject.setEnabled(enabled);
         txtStartDate.setEnabled(enabled);
         txtEndDate.setEnabled(enabled);
+        rdbNotStarted.setEnabled(enabled);
+        rdbInProgress.setEnabled(enabled);
+        rdbCompleted.setEnabled(enabled);
         cmbUsers.setEnabled(enabled);
         btnAddMember.setEnabled(enabled);
         btnRemoveMember.setEnabled(enabled);
@@ -137,6 +142,17 @@ public class FrRegisterProject extends javax.swing.JFrame {
         txtStartDate.setText(formatDate(project.getStartDate()));
         txtEndDate.setText(formatDate(project.getEndDate()));
 
+        String status = project.getStatus();
+        if (rdbNotStarted.getText().equals(status)) {
+            rdbNotStarted.setSelected(true);
+        } else if (rdbInProgress.getText().equals(status)) {
+            rdbInProgress.setSelected(true);
+        } else if (rdbCompleted.getText().equals(status)) {
+            rdbCompleted.setSelected(true);
+        } else {
+            bgStatus.clearSelection();
+        }
+
         cmbUsers.setSelectedIndex(-1);
         selectedMembers.clear();
         selectedMembers.addAll(project.getMembers());
@@ -153,18 +169,30 @@ public class FrRegisterProject extends javax.swing.JFrame {
 
         String name = txtNameProject.getText();
         String description = txtDescriptionProject.getText();
+        String status = getSelectedStatus();
 
         Project project;
         if (editingProject == null) {
-            project = new Project(name, description, startDate, endDate);
+            project = new Project(name, description, startDate, endDate, status);
         } else {
-            project = new Project(editingProject.getId(), name, description, startDate, endDate);
+            project = new Project(editingProject.getId(), name, description, startDate, endDate, status);
         }
 
         for (int i = 0; i < selectedMembers.size(); i++) {
             project.addMember(selectedMembers.get(i));
         }
         return project;
+    }
+
+    private String getSelectedStatus() {
+        if (rdbNotStarted.isSelected()) {
+            return rdbNotStarted.getText();
+        } else if (rdbInProgress.isSelected()) {
+            return rdbInProgress.getText();
+        } else if (rdbCompleted.isSelected()) {
+            return rdbCompleted.getText();
+        }
+        return null;
     }
 
     private LocalDate parseDate(String text, String fieldLabel, List<String> errors) {
@@ -195,6 +223,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        bgStatus = new javax.swing.ButtonGroup();
         lblTitleProject = new javax.swing.JLabel();
         btnCancel = new javax.swing.JButton();
         btnSave = new javax.swing.JButton();
@@ -215,6 +244,10 @@ public class FrRegisterProject extends javax.swing.JFrame {
         btnAddMember = new javax.swing.JButton();
         btnRemoveMember = new javax.swing.JButton();
         btnListMembers = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
+        rdbNotStarted = new javax.swing.JRadioButton();
+        rdbInProgress = new javax.swing.JRadioButton();
+        rdbCompleted = new javax.swing.JRadioButton();
         scrProjects = new javax.swing.JScrollPane();
         tblProjects = new javax.swing.JTable();
 
@@ -291,6 +324,17 @@ public class FrRegisterProject extends javax.swing.JFrame {
             }
         });
 
+        lblStatus.setText("Status");
+
+        bgStatus.add(rdbNotStarted);
+        rdbNotStarted.setText("Not started");
+
+        bgStatus.add(rdbInProgress);
+        rdbInProgress.setText("In progress");
+
+        bgStatus.add(rdbCompleted);
+        rdbCompleted.setText("Completed");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -313,16 +357,6 @@ public class FrRegisterProject extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(txtEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblDescriptionProject)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnNew)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnEdit)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnDelete)))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(lblSelectMember)
                         .addGap(18, 18, 18)
                         .addComponent(cmbUsers, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -331,7 +365,25 @@ public class FrRegisterProject extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btnRemoveMember)
                         .addGap(18, 18, 18)
-                        .addComponent(btnListMembers)))
+                        .addComponent(btnListMembers))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblDescriptionProject)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnNew)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnEdit)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnDelete))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(lblStatus)
+                                .addGap(18, 18, 18)
+                                .addComponent(rdbNotStarted)
+                                .addGap(18, 18, 18)
+                                .addComponent(rdbInProgress)
+                                .addGap(18, 18, 18)
+                                .addComponent(rdbCompleted)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -352,7 +404,13 @@ public class FrRegisterProject extends javax.swing.JFrame {
                     .addComponent(btnAddMember)
                     .addComponent(btnRemoveMember)
                     .addComponent(btnListMembers))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblStatus)
+                    .addComponent(rdbNotStarted)
+                    .addComponent(rdbInProgress)
+                    .addComponent(rdbCompleted))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblStartDate)
                     .addComponent(txtStartDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -371,14 +429,14 @@ public class FrRegisterProject extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Name", "Description", "Start Date", "End Date", "Members"
+                "ID", "Name", "Description", "Start Date", "End Date", "Members", "Status"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                true, true, false, false, false, false
+                true, true, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -572,6 +630,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
     }//GEN-LAST:event_btnListMembersActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup bgStatus;
     private javax.swing.JButton btnAddMember;
     private javax.swing.JButton btnCancel;
     private javax.swing.JButton btnDelete;
@@ -587,7 +646,11 @@ public class FrRegisterProject extends javax.swing.JFrame {
     private javax.swing.JLabel lblNameProject;
     private javax.swing.JLabel lblSelectMember;
     private javax.swing.JLabel lblStartDate;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTitleProject;
+    private javax.swing.JRadioButton rdbCompleted;
+    private javax.swing.JRadioButton rdbInProgress;
+    private javax.swing.JRadioButton rdbNotStarted;
     private javax.swing.JScrollPane scrProjects;
     private javax.swing.JTable tblProjects;
     private javax.swing.JTextField txtDescriptionProject;

@@ -21,6 +21,7 @@ import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import org.hibernate.annotations.ColumnDefault;
 
 @Entity
 @Table(name = "projects")
@@ -42,6 +43,10 @@ public class Project {
     @Column(name = "end_date")
     private LocalDate endDate; // may be null: optional field
 
+    @ColumnDefault("'Not started'")
+    @Column(nullable = false)
+    private String status;
+
     @ManyToMany
     @JoinTable(
             name = "project_members",
@@ -55,15 +60,18 @@ public class Project {
         // Required by JPA
     }
 
-    public Project(String name, String description, LocalDate startDate, LocalDate endDate) {
+    public Project(String name, String description, LocalDate startDate, LocalDate endDate,
+            String status) {
         this.name = name;
         this.description = description;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.status = status;
     }
 
-    public Project(int id, String name, String description, LocalDate startDate, LocalDate endDate) {
-        this(name, description, startDate, endDate);
+    public Project(int id, String name, String description, LocalDate startDate, LocalDate endDate,
+            String status) {
+        this(name, description, startDate, endDate, status);
         this.id = id;
     }
 
@@ -103,6 +111,14 @@ public class Project {
         this.endDate = endDate;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     public Set<User> getMembers() {
         return members;
     }
@@ -118,6 +134,6 @@ public class Project {
     @Override
     public String toString() {
         return "Project{id=" + id + ", name=" + name + ", startDate=" + startDate
-                + ", endDate=" + endDate + "}";
+                + ", endDate=" + endDate + ", status=" + status + "}";
     }
 }

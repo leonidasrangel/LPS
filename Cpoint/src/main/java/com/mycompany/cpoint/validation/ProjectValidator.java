@@ -32,6 +32,9 @@ public class ProjectValidator {
         if (project.getStartDate() == null) {
             errors.add("Enter the start date.");
         }
+        if (ValidationUtils.isBlank(project.getStatus())) {
+            errors.add("Select the project status.");
+        }
         if (project.getStartDate() != null && project.getEndDate() != null
                 && project.getEndDate().isBefore(project.getStartDate())) {
             errors.add("The end date cannot be before the start date.");
