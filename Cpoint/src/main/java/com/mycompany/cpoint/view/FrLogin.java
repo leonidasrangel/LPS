@@ -13,6 +13,9 @@ import com.mycompany.cpoint.exception.AuthenticationException;
 import com.mycompany.cpoint.exception.DatabaseException;
 import com.mycompany.cpoint.exception.ValidationException;
 import com.mycompany.cpoint.util.UserSession;
+import java.awt.Cursor;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import javax.swing.JOptionPane;
 
 public class FrLogin extends javax.swing.JFrame {
@@ -23,6 +26,53 @@ public class FrLogin extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         getRootPane().setDefaultButton(btnSignIn);
+
+        lblForgotPassword.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        lblForgotPassword.setToolTipText("Ask the administrator for a new password");
+        loadRememberedLogin();
+    }
+
+    private void loadRememberedLogin() {
+        String rememberedLogin = authController.getRememberedLogin();
+        if (rememberedLogin.isEmpty()) {
+            return;
+        }
+
+        txtEmail.setText(rememberedLogin);
+        chbRemember.setSelected(true);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent evt) {
+                txtPassword.requestFocusInWindow();
+            }
+        });
+    }
+
+    private void requestPasswordReset() {
+        Object answer = JOptionPane.showInputDialog(this,
+                "Enter your email or username.\nThe administrator will receive your request.",
+                "Forgot password", JOptionPane.QUESTION_MESSAGE, null, null, txtEmail.getText().trim());
+        if (answer == null) {
+            return;
+        }
+
+        try {
+            authController.requestPasswordReset(answer.toString());
+        } catch (ValidationException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Forgot password", JOptionPane.WARNING_MESSAGE);
+            return;
+        } catch (DatabaseException ex) {
+            JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        JOptionPane.showMessageDialog(this,
+                "Request sent.\nIf this email or username is registered, the administrator\n"
+                + "will give you a temporary password.",
+                "Forgot password", JOptionPane.INFORMATION_MESSAGE);
     }
 
     /**
@@ -69,6 +119,11 @@ public class FrLogin extends javax.swing.JFrame {
         lblForgotPassword.setBackground(new java.awt.Color(153, 153, 153));
         lblForgotPassword.setForeground(new java.awt.Color(102, 102, 102));
         lblForgotPassword.setText("forgot password");
+        lblForgotPassword.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblForgotPasswordMouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -158,7 +213,7 @@ public class FrLogin extends javax.swing.JFrame {
         String password = new String(txtPassword.getPassword());
 
         try {
-            authController.login(login, password);
+            authController.login(login, password, chbRemember.isSelected());
             openHomeScreen();
         } catch (ValidationException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(),
@@ -173,6 +228,10 @@ public class FrLogin extends javax.swing.JFrame {
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSignInActionPerformed
+
+    private void lblForgotPasswordMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblForgotPasswordMouseClicked
+        requestPasswordReset();
+    }//GEN-LAST:event_lblForgotPasswordMouseClicked
     private void openHomeScreen() {
         if (UserSession.isAdmin()) {
             new FrCrudAdministrator().setVisible(true);
