@@ -11,12 +11,11 @@ package com.mycompany.cpoint.view;
 import com.mycompany.cpoint.controller.ProjectController;
 import com.mycompany.cpoint.exception.DatabaseException;
 import com.mycompany.cpoint.model.Project;
-import com.mycompany.cpoint.model.User;
+import com.mycompany.cpoint.util.UserFormat;
 import com.mycompany.cpoint.util.UserSession;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Set;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -55,7 +54,8 @@ public class FrViewProjects extends javax.swing.JFrame {
                 project.getDescription(),
                 formatDate(project.getStartDate()),
                 formatDate(project.getEndDate()),
-                membersToText(project.getMembers())
+                UserFormat.formatNames(project.getMembers()),
+                project.getStatus()
             });
         }
     }
@@ -65,17 +65,6 @@ public class FrViewProjects extends javax.swing.JFrame {
             return "";
         }
         return date.format(DATE_FORMAT);
-    }
-
-    private String membersToText(Set<User> members) {
-        StringBuilder text = new StringBuilder();
-        for (User member : members) {
-            if (text.length() > 0) {
-                text.append(", ");
-            }
-            text.append(member.getFirstName()).append(" ").append(member.getLastName());
-        }
-        return text.toString();
     }
 
     /**
@@ -102,14 +91,14 @@ public class FrViewProjects extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Name", "Description", "Start Date", "End Date", "Members"
+                "ID", "Name", "Description", "Start Date", "End Date", "Members", "Status"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {

@@ -674,8 +674,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             viewTasksScreen = new FrViewTasks();
             viewTasksScreen.setLocationRelativeTo(this);
         }
-        showScreen(viewTasksScreen);
-        // TODO add your handling code here:
+        showScreen(viewTasksScreen);        
     }//GEN-LAST:event_btnViewTasksActionPerformed
 
     private void btnViewProjectsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewProjectsActionPerformed
@@ -684,7 +683,6 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             viewProjectsScreen.setLocationRelativeTo(this);
         }
         showScreen(viewProjectsScreen);
-        // TODO add your handling code here:
     }//GEN-LAST:event_btnViewProjectsActionPerformed
 
     private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
@@ -694,7 +692,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             showDashboardUnavailable();
             JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
-        }// TODO add your handling code here:
+        }
     }//GEN-LAST:event_btnDashboardActionPerformed
 
     private void btnClockInOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClockInOutActionPerformed
@@ -702,7 +700,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             clockScreen = new FrClockInOut(true);
             clockScreen.setLocationRelativeTo(this);
         }
-        showScreen(clockScreen);// TODO add your handling code here:
+        showScreen(clockScreen);
     }//GEN-LAST:event_btnClockInOutActionPerformed
 
     private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
@@ -710,7 +708,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             reportsScreen = new FrReports();
             reportsScreen.setLocationRelativeTo(this);
         }
-        showScreen(reportsScreen);// TODO add your handling code here:
+        showScreen(reportsScreen);
     }//GEN-LAST:event_btnReportsActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

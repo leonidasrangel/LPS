@@ -143,6 +143,8 @@ public class FrClockInOut extends javax.swing.JFrame {
         lblTittleClockInOut.setText("Clock In/Out");
         lblTittleClockInOut.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
+        btnClockInOut.setBackground(new java.awt.Color(153, 255, 204));
+        btnClockInOut.setForeground(new java.awt.Color(0, 0, 0));
         btnClockInOut.setText("Clock In / Out");
         btnClockInOut.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -176,6 +178,8 @@ public class FrClockInOut extends javax.swing.JFrame {
             }
         });
 
+        btnMyPunches.setBackground(new java.awt.Color(153, 255, 204));
+        btnMyPunches.setForeground(new java.awt.Color(0, 0, 0));
         btnMyPunches.setText("My Punches");
         btnMyPunches.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -325,7 +329,7 @@ public class FrClockInOut extends javax.swing.JFrame {
             dailyPointScreen = new FrDailyPoint();
             dailyPointScreen.setLocationRelativeTo(this);
         }
-        showScreen(dailyPointScreen);// TODO add your handling code here:
+        showScreen(dailyPointScreen);
     }//GEN-LAST:event_btnMyPunchesActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -17,7 +17,12 @@ import javax.swing.JOptionPane;
 public class Cpoint {
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(Cpoint::start);
+        EventQueue.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                start();
+            }
+        });
     }
 
     private static void start() {
@@ -28,7 +33,7 @@ public class Cpoint {
                         "No users were found, so a default administrator was created.\n"
                         + "Username: " + defaultAdmin.getUsername() + "\n"
                         + "Password: " + defaultAdmin.getPassword() + "\n\n"
-                        + "Sign in and change this password in Register User.",
+                        + "Sign in and change this password in the profile menu (Change password).",
                         "First access", JOptionPane.INFORMATION_MESSAGE);
             }
             new FrLogin().setVisible(true);

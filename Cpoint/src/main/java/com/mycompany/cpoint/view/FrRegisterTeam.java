@@ -3,16 +3,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.cpoint.view;
+
 import com.mycompany.cpoint.controller.TeamController;
 import com.mycompany.cpoint.controller.UserController;
 import com.mycompany.cpoint.exception.DatabaseException;
 import com.mycompany.cpoint.exception.ValidationException;
 import com.mycompany.cpoint.model.Team;
 import com.mycompany.cpoint.model.User;
+import com.mycompany.cpoint.util.UserFormat;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.StringJoiner;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
@@ -43,13 +43,18 @@ public class FrRegisterTeam extends javax.swing.JFrame {
 
     private void loadUsers() {
         cmbUsers.removeAllItems();
+
+        List<User> users;
         try {
-            for (User user : userController.listUsers()) {
-                cmbUsers.addItem(user);
-            }
+            users = userController.listUsers();
         } catch (DatabaseException ex) {
             JOptionPane.showMessageDialog(this, "Error loading users: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        for (int i = 0; i < users.size(); i++) {
+            cmbUsers.addItem(users.get(i));
         }
     }
 
@@ -66,21 +71,14 @@ public class FrRegisterTeam extends javax.swing.JFrame {
             return;
         }
 
-        for (Team team : teams) {
+        for (int i = 0; i < teams.size(); i++) {
+            Team team = teams.get(i);
             model.addRow(new Object[]{
                 team.getId(),
                 team.getName(),
-                membersToText(team.getMembers())
+                UserFormat.formatNames(team.getMembers())
             });
         }
-    }
-
-    private String membersToText(Collection<User> members) {
-        StringJoiner joiner = new StringJoiner(", ");
-        for (User member : members) {
-            joiner.add(member.getFirstName() + " " + member.getLastName());
-        }
-        return joiner.toString();
     }
 
     private Team getSelectedObjectFromGrid() {
@@ -121,10 +119,16 @@ public class FrRegisterTeam extends javax.swing.JFrame {
 
     private Team fieldsToObject() {
         String name = txtNameTeam.getText();
-        Team team = (editingTeam == null) ? new Team(name) : new Team(editingTeam.getId(), name);
 
-        for (User member : selectedMembers) {
-            team.addMember(member);
+        Team team;
+        if (editingTeam == null) {
+            team = new Team(name);
+        } else {
+            team = new Team(editingTeam.getId(), name);
+        }
+
+        for (int i = 0; i < selectedMembers.size(); i++) {
+            team.addMember(selectedMembers.get(i));
         }
         return team;
     }
@@ -298,9 +302,16 @@ public class FrRegisterTeam extends javax.swing.JFrame {
             Class[] types = new Class [] {
                 java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
         tblTeams.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -382,8 +393,8 @@ public class FrRegisterTeam extends javax.swing.JFrame {
         }
 
         StringBuilder text = new StringBuilder("Team members:\n");
-        for (User member : selectedMembers) {
-            text.append("- ").append(member).append("\n");
+        for (int i = 0; i < selectedMembers.size(); i++) {
+            text.append("- ").append(selectedMembers.get(i)).append("\n");
         }
         JOptionPane.showMessageDialog(this, text.toString());
     }//GEN-LAST:event_btnListMembersActionPerformed
@@ -399,8 +410,13 @@ public class FrRegisterTeam extends javax.swing.JFrame {
             refreshTable();
             clearFields();
             enableFields(false);
-            JOptionPane.showMessageDialog(this,
-                    isNew ? "Team registered successfully." : "Team updated successfully.");
+            String message;
+            if (isNew) {
+                message = "Team registered successfully.";
+            } else {
+                message = "Team updated successfully.";
+            }
+            JOptionPane.showMessageDialog(this, message);
         } catch (ValidationException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(),
                     "Validation error", JOptionPane.WARNING_MESSAGE);

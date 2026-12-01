@@ -219,6 +219,7 @@ public class FrReports extends javax.swing.JFrame {
         }
         super.dispose();
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -316,30 +317,30 @@ public class FrReports extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrHours)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnExport))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblTitleReports, javax.swing.GroupLayout.DEFAULT_SIZE, 626, Short.MAX_VALUE)
-                            .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(scrHours)
+                            .addComponent(lblTitleReports, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 626, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                 .addComponent(btnPreviousMonth1)
                                 .addGap(18, 18, 18)
                                 .addComponent(lblMonth, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnNextMonth))
-                            .addGroup(layout.createSequentialGroup()
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                 .addComponent(btnTasksReport)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnProjectsReport)
                                 .addGap(18, 18, 18)
                                 .addComponent(lblEmployee)
                                 .addGap(18, 18, 18)
-                                .addComponent(cmbEmployee, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnExport)))
+                                .addComponent(cmbEmployee, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -375,7 +376,7 @@ public class FrReports extends javax.swing.JFrame {
 
     private void btnNextMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextMonthActionPerformed
         selectedMonth = selectedMonth.plusMonths(1);
-        loadReport();// TODO add your handling code here:
+        loadReport();
     }//GEN-LAST:event_btnNextMonthActionPerformed
 
     private void btnTasksReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTasksReportActionPerformed
@@ -383,7 +384,7 @@ public class FrReports extends javax.swing.JFrame {
             tasksReportScreen = new FrTasksReport();
             tasksReportScreen.setLocationRelativeTo(this);
         }
-        showScreen(tasksReportScreen);// TODO add your handling code here:
+        showScreen(tasksReportScreen);
     }//GEN-LAST:event_btnTasksReportActionPerformed
 
     private void btnProjectsReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProjectsReportActionPerformed
@@ -391,16 +392,13 @@ public class FrReports extends javax.swing.JFrame {
             projectsReportScreen = new FrProjectsReport();
             projectsReportScreen.setLocationRelativeTo(this);
         }
-        showScreen(projectsReportScreen);// TODO add your handling code here:
+        showScreen(projectsReportScreen);
     }//GEN-LAST:event_btnProjectsReportActionPerformed
 
     private void btnExportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportActionPerformed
-                exportPunches();// TODO add your handling code here:
+        exportPunches();
     }//GEN-LAST:event_btnExportActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnExport;

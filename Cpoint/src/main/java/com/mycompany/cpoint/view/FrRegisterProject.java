@@ -10,6 +10,7 @@ import com.mycompany.cpoint.exception.DatabaseException;
 import com.mycompany.cpoint.exception.ValidationException;
 import com.mycompany.cpoint.model.Project;
 import com.mycompany.cpoint.model.User;
+import com.mycompany.cpoint.util.UserFormat;
 import com.mycompany.cpoint.validation.ValidationUtils;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -17,7 +18,6 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
@@ -80,21 +80,10 @@ public class FrRegisterProject extends javax.swing.JFrame {
                 project.getDescription(),
                 formatDate(project.getStartDate()),
                 formatDate(project.getEndDate()),
-                membersToText(project.getMembers()),
+                UserFormat.formatNames(project.getMembers()),
                 project.getStatus()
             });
         }
-    }
-
-    private String membersToText(Set<User> members) {
-        StringBuilder text = new StringBuilder();
-        for (User member : members) {
-            if (text.length() > 0) {
-                text.append(", ");
-            }
-            text.append(member.getFirstName()).append(" ").append(member.getLastName());
-        }
-        return text.toString();
     }
 
     private Project getSelectedObjectFromGrid() {
@@ -436,7 +425,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
                 java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                true, true, false, false, false, false, false
+                false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {

@@ -10,9 +10,9 @@ import com.mycompany.cpoint.exception.DatabaseException;
 import com.mycompany.cpoint.exception.ValidationException;
 import com.mycompany.cpoint.model.Task;
 import com.mycompany.cpoint.model.User;
+import com.mycompany.cpoint.util.UserFormat;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
@@ -72,20 +72,9 @@ public class FrRegisterTask extends javax.swing.JFrame {
                 task.getName(),
                 task.getDescription(),
                 task.getState(),
-                membersToText(task.getMembers())
+                UserFormat.formatNames(task.getMembers())
             });
         }
-    }
-
-    private String membersToText(Set<User> members) {
-        StringBuilder text = new StringBuilder();
-        for (User member : members) {
-            if (text.length() > 0) {
-                text.append(", ");
-            }
-            text.append(member.getFirstName()).append(" ").append(member.getLastName());
-        }
-        return text.toString();
     }
 
     private Task getSelectedObjectFromGrid() {

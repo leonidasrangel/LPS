@@ -11,10 +11,9 @@ package com.mycompany.cpoint.view;
 import com.mycompany.cpoint.controller.TaskController;
 import com.mycompany.cpoint.exception.DatabaseException;
 import com.mycompany.cpoint.model.Task;
-import com.mycompany.cpoint.model.User;
+import com.mycompany.cpoint.util.UserFormat;
 import com.mycompany.cpoint.util.UserSession;
 import java.util.List;
-import java.util.Set;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -50,20 +49,9 @@ public class FrViewTasks extends javax.swing.JFrame {
                 task.getName(),
                 task.getDescription(),
                 task.getState(),
-                membersToText(task.getMembers())
+                UserFormat.formatNames(task.getMembers())
             });
         }
-    }
-
-    private String membersToText(Set<User> members) {
-        StringBuilder text = new StringBuilder();
-        for (User member : members) {
-            if (text.length() > 0) {
-                text.append(", ");
-            }
-            text.append(member.getFirstName()).append(" ").append(member.getLastName());
-        }
-        return text.toString();
     }
 
     /**
@@ -117,8 +105,8 @@ public class FrViewTasks extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTitleViewTasks, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(scrTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 784, Short.MAX_VALUE))
+                    .addComponent(lblTitleViewTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 784, Short.MAX_VALUE)
+                    .addComponent(scrTasks))
                 .addContainerGap())
         );
         layout.setVerticalGroup(

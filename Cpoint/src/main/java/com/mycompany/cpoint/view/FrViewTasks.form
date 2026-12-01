@@ -26,8 +26,8 @@
           <Group type="102" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="lblTitleViewTasks" max="32767" attributes="0"/>
-                  <Component id="scrTasks" pref="784" max="32767" attributes="0"/>
+                  <Component id="lblTitleViewTasks" pref="784" max="32767" attributes="0"/>
+                  <Component id="scrTasks" max="32767" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
