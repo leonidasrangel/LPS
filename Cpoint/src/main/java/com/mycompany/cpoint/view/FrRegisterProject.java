@@ -216,7 +216,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
         lblTitleProject = new javax.swing.JLabel();
         btnCancel = new javax.swing.JButton();
         btnSave = new javax.swing.JButton();
-        jPanel1 = new javax.swing.JPanel();
+        pnlProjectForm = new javax.swing.JPanel();
         lblNameProject = new javax.swing.JLabel();
         txtNameProject = new javax.swing.JTextField();
         lblDescriptionProject = new javax.swing.JLabel();
@@ -324,19 +324,19 @@ public class FrRegisterProject extends javax.swing.JFrame {
         bgStatus.add(rdbCompleted);
         rdbCompleted.setText("Completed");
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlProjectFormLayout = new javax.swing.GroupLayout(pnlProjectForm);
+        pnlProjectForm.setLayout(pnlProjectFormLayout);
+        pnlProjectFormLayout.setHorizontalGroup(
+            pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlProjectFormLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtDescriptionProject)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(pnlProjectFormLayout.createSequentialGroup()
                         .addComponent(lblNameProject)
                         .addGap(18, 18, 18)
                         .addComponent(txtNameProject, javax.swing.GroupLayout.DEFAULT_SIZE, 564, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(pnlProjectFormLayout.createSequentialGroup()
                         .addGap(131, 131, 131)
                         .addComponent(lblStartDate, javax.swing.GroupLayout.DEFAULT_SIZE, 57, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
@@ -345,7 +345,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
                         .addComponent(lblEndDate, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
                         .addComponent(txtEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(pnlProjectFormLayout.createSequentialGroup()
                         .addComponent(lblSelectMember)
                         .addGap(18, 18, 18)
                         .addComponent(cmbUsers, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -355,16 +355,16 @@ public class FrRegisterProject extends javax.swing.JFrame {
                         .addComponent(btnRemoveMember)
                         .addGap(18, 18, 18)
                         .addComponent(btnListMembers))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlProjectFormLayout.createSequentialGroup()
+                        .addGroup(pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblDescriptionProject)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGroup(pnlProjectFormLayout.createSequentialGroup()
                                 .addComponent(btnNew)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnEdit)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnDelete))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGroup(pnlProjectFormLayout.createSequentialGroup()
                                 .addComponent(lblStatus)
                                 .addGap(18, 18, 18)
                                 .addComponent(rdbNotStarted)
@@ -375,11 +375,11 @@ public class FrRegisterProject extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        pnlProjectFormLayout.setVerticalGroup(
+            pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlProjectFormLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNameProject)
                     .addComponent(txtNameProject, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(24, 24, 24)
@@ -387,26 +387,26 @@ public class FrRegisterProject extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtDescriptionProject, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblSelectMember)
                     .addComponent(cmbUsers, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAddMember)
                     .addComponent(btnRemoveMember)
                     .addComponent(btnListMembers))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblStatus)
                     .addComponent(rdbNotStarted)
                     .addComponent(rdbInProgress)
                     .addComponent(rdbCompleted))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblStartDate)
                     .addComponent(txtStartDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblEndDate)
                     .addComponent(txtEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlProjectFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNew)
                     .addComponent(btnEdit)
                     .addComponent(btnDelete))
@@ -447,7 +447,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlProjectForm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -466,7 +466,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblTitleProject, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlProjectForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSave)
@@ -586,7 +586,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
         }
 
         selectedMembers.add(selected);
-        JOptionPane.showMessageDialog(this, selected + " added to the project.");// TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, selected + " added to the project.");
     }//GEN-LAST:event_btnAddMemberActionPerformed
 
     private void btnRemoveMemberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveMemberActionPerformed
@@ -602,7 +602,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "This user is not in the project.",
                     "Warning", JOptionPane.WARNING_MESSAGE);
-        }// TODO add your handling code here:
+        }
     }//GEN-LAST:event_btnRemoveMemberActionPerformed
 
     private void btnListMembersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListMembersActionPerformed
@@ -615,7 +615,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
         for (int i = 0; i < selectedMembers.size(); i++) {
             text.append("- ").append(selectedMembers.get(i)).append("\n");
         }
-        JOptionPane.showMessageDialog(this, text.toString());// TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, text.toString());
     }//GEN-LAST:event_btnListMembersActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -629,7 +629,6 @@ public class FrRegisterProject extends javax.swing.JFrame {
     private javax.swing.JButton btnRemoveMember;
     private javax.swing.JButton btnSave;
     private javax.swing.JComboBox<User> cmbUsers;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblDescriptionProject;
     private javax.swing.JLabel lblEndDate;
     private javax.swing.JLabel lblNameProject;
@@ -637,6 +636,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
     private javax.swing.JLabel lblStartDate;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTitleProject;
+    private javax.swing.JPanel pnlProjectForm;
     private javax.swing.JRadioButton rdbCompleted;
     private javax.swing.JRadioButton rdbInProgress;
     private javax.swing.JRadioButton rdbNotStarted;

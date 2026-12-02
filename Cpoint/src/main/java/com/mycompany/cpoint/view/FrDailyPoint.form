@@ -26,7 +26,7 @@
           <Group type="102" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jPanel1" max="32767" attributes="0"/>
+                  <Component id="pnlDailyPoint" max="32767" attributes="0"/>
                   <Component id="scrHistory" pref="0" max="32767" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
@@ -37,7 +37,7 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
+              <Component id="pnlDailyPoint" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="scrHistory" min="-2" pref="402" max="-2" attributes="0"/>
               <EmptySpace max="32767" attributes="0"/>
@@ -46,39 +46,39 @@
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Container class="javax.swing.JPanel" name="jPanel1">
+    <Container class="javax.swing.JPanel" name="pnlDailyPoint">
 
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-              <Component id="lblTittleDailyPoint" alignment="0" pref="388" max="32767" attributes="0"/>
+              <Component id="lblTitleDailyPoint" alignment="0" pref="388" max="32767" attributes="0"/>
               <Group type="102" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="lblIconClock2" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblIconEntryTwo" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="lblEntryTwo" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="lblHourEntryTwo" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="lblIconClock3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblIconOutTwo" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="lblOutTwo" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
                               <Component id="lblHourOutTwo" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="lblIconClock1" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblIconOutOne" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="lblOutOne" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
                               <Component id="lblHourOutOne" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="lblIconClock" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblIconEntryOne" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="lblEntryOne" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -95,12 +95,12 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" max="-2" attributes="0"/>
-                  <Component id="lblTittleDailyPoint" max="32767" attributes="0"/>
+                  <Component id="lblTitleDailyPoint" max="32767" attributes="0"/>
                   <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
                   <Component id="lblHistory" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="lblIconClock" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblIconEntryOne" min="-2" max="-2" attributes="0"/>
                       <Group type="103" alignment="1" groupAlignment="3" attributes="0">
                           <Component id="lblEntryOne" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="lblHourEntryOne" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -108,7 +108,7 @@
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="lblIconClock1" alignment="1" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblIconOutOne" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Group type="103" alignment="1" groupAlignment="3" attributes="0">
                           <Component id="lblOutOne" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="lblHourOutOne" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -116,7 +116,7 @@
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="lblIconClock2" alignment="1" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblIconEntryTwo" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Group type="103" alignment="1" groupAlignment="3" attributes="0">
                           <Component id="lblEntryTwo" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="lblHourEntryTwo" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -124,7 +124,7 @@
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="lblIconClock3" alignment="1" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblIconOutTwo" alignment="1" min="-2" max="-2" attributes="0"/>
                       <Group type="103" alignment="1" groupAlignment="3" attributes="0">
                           <Component id="lblOutTwo" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="lblHourOutTwo" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -136,7 +136,7 @@
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JLabel" name="lblTittleDailyPoint">
+        <Component class="javax.swing.JLabel" name="lblTitleDailyPoint">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Arial Narrow" size="36" style="1"/>
@@ -150,7 +150,7 @@
             </Property>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblIconClock">
+        <Component class="javax.swing.JLabel" name="lblIconEntryOne">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/com/mycompany/cpoint/resources/relogio-nove.png"/>
@@ -167,7 +167,7 @@
             <Property name="text" type="java.lang.String" value="00:00:00"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblIconClock1">
+        <Component class="javax.swing.JLabel" name="lblIconOutOne">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/com/mycompany/cpoint/resources/relogio-nove.png"/>
@@ -184,7 +184,7 @@
             <Property name="text" type="java.lang.String" value="00:00:00"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblIconClock2">
+        <Component class="javax.swing.JLabel" name="lblIconEntryTwo">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/com/mycompany/cpoint/resources/relogio-nove.png"/>
@@ -201,7 +201,7 @@
             <Property name="text" type="java.lang.String" value="00:00:00"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblIconClock3">
+        <Component class="javax.swing.JLabel" name="lblIconOutTwo">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/com/mycompany/cpoint/resources/relogio-nove.png"/>

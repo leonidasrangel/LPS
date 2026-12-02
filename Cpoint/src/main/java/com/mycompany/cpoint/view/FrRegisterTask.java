@@ -172,7 +172,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
 
         bgState = new javax.swing.ButtonGroup();
         lblTitleTask = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
+        pnlTaskForm = new javax.swing.JPanel();
         lblNameTask = new javax.swing.JLabel();
         txtNameTask = new javax.swing.JTextField();
         lblDescriptionTask = new javax.swing.JLabel();
@@ -304,38 +304,38 @@ public class FrRegisterTask extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlTaskFormLayout = new javax.swing.GroupLayout(pnlTaskForm);
+        pnlTaskForm.setLayout(pnlTaskFormLayout);
+        pnlTaskFormLayout.setHorizontalGroup(
+            pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTaskFormLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtDescriptionTask)
                     .addComponent(scrTasks)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(pnlTaskFormLayout.createSequentialGroup()
+                        .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(pnlTaskFormLayout.createSequentialGroup()
                                 .addComponent(lblSelectMember, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(cmbUsers, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlTaskFormLayout.createSequentialGroup()
                                 .addComponent(btnNew, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnEdit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlTaskFormLayout.createSequentialGroup()
                                 .addGap(25, 25, 25)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTaskFormLayout.createSequentialGroup()
                                         .addGap(172, 172, 172)
                                         .addComponent(btnCancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addComponent(btnSave, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addGroup(pnlTaskFormLayout.createSequentialGroup()
                                         .addComponent(lblState)
                                         .addGap(18, 18, 18)
                                         .addComponent(rdbNotStarted)
@@ -343,55 +343,55 @@ public class FrRegisterTask extends javax.swing.JFrame {
                                         .addComponent(rdbInProgress)
                                         .addGap(18, 18, 18)
                                         .addComponent(rdbCompleted))))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGroup(pnlTaskFormLayout.createSequentialGroup()
                                 .addComponent(btnAddMember, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnRemoveMember, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnListMember, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(pnlTaskFormLayout.createSequentialGroup()
                         .addComponent(lblDescriptionTask)
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(pnlTaskFormLayout.createSequentialGroup()
                         .addComponent(lblNameTask, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtNameTask)))
                 .addContainerGap())
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        pnlTaskFormLayout.setVerticalGroup(
+            pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTaskFormLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNameTask)
                     .addComponent(txtNameTask, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(lblDescriptionTask)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlTaskFormLayout.createSequentialGroup()
                         .addComponent(txtDescriptionTask, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblSelectMember)
                             .addComponent(cmbUsers, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnAddMember)
                             .addComponent(btnRemoveMember)
                             .addComponent(btnListMember))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnNew)
                             .addComponent(btnEdit)
                             .addComponent(btnDelete)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(pnlTaskFormLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblState)
                             .addComponent(rdbNotStarted)
                             .addComponent(rdbInProgress)
                             .addComponent(rdbCompleted))
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(pnlTaskFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnSave)
                             .addComponent(btnCancel))))
                 .addGap(18, 18, 18)
@@ -403,7 +403,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlTaskForm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblTitleTask, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -415,7 +415,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblTitleTask, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(pnlTaskForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
@@ -527,7 +527,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
         }
 
         selectedMembers.add(selected);
-        JOptionPane.showMessageDialog(this, selected + " added to the task.");// TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, selected + " added to the task.");
     }//GEN-LAST:event_btnAddMemberActionPerformed
 
     private void btnRemoveMemberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveMemberActionPerformed
@@ -543,7 +543,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "This user is not in the task.",
                     "Warning", JOptionPane.WARNING_MESSAGE);
-        }// TODO add your handling code here:
+        }
     }//GEN-LAST:event_btnRemoveMemberActionPerformed
 
     private void btnListMemberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListMemberActionPerformed
@@ -556,7 +556,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
         for (int i = 0; i < selectedMembers.size(); i++) {
             text.append("- ").append(selectedMembers.get(i)).append("\n");
         }
-        JOptionPane.showMessageDialog(this, text.toString());// TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, text.toString());
     }//GEN-LAST:event_btnListMemberActionPerformed
 
     /**
@@ -574,12 +574,12 @@ public class FrRegisterTask extends javax.swing.JFrame {
     private javax.swing.JButton btnRemoveMember;
     private javax.swing.JButton btnSave;
     private javax.swing.JComboBox<User> cmbUsers;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblDescriptionTask;
     private javax.swing.JLabel lblNameTask;
     private javax.swing.JLabel lblSelectMember;
     private javax.swing.JLabel lblState;
     private javax.swing.JLabel lblTitleTask;
+    private javax.swing.JPanel pnlTaskForm;
     private javax.swing.JRadioButton rdbCompleted;
     private javax.swing.JRadioButton rdbInProgress;
     private javax.swing.JRadioButton rdbNotStarted;

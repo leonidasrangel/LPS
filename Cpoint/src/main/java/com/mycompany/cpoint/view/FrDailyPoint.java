@@ -91,18 +91,18 @@ public class FrDailyPoint extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        lblTittleDailyPoint = new javax.swing.JLabel();
-        lblIconClock = new javax.swing.JLabel();
+        pnlDailyPoint = new javax.swing.JPanel();
+        lblTitleDailyPoint = new javax.swing.JLabel();
+        lblIconEntryOne = new javax.swing.JLabel();
         lblEntryOne = new javax.swing.JLabel();
         lblHourEntryOne = new javax.swing.JLabel();
-        lblIconClock1 = new javax.swing.JLabel();
+        lblIconOutOne = new javax.swing.JLabel();
         lblOutOne = new javax.swing.JLabel();
         lblHourOutOne = new javax.swing.JLabel();
-        lblIconClock2 = new javax.swing.JLabel();
+        lblIconEntryTwo = new javax.swing.JLabel();
         lblEntryTwo = new javax.swing.JLabel();
         lblHourEntryTwo = new javax.swing.JLabel();
-        lblIconClock3 = new javax.swing.JLabel();
+        lblIconOutTwo = new javax.swing.JLabel();
         lblOutTwo = new javax.swing.JLabel();
         lblHourOutTwo = new javax.swing.JLabel();
         lblHistory = new javax.swing.JLabel();
@@ -111,30 +111,30 @@ public class FrDailyPoint extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        lblTittleDailyPoint.setFont(new java.awt.Font("Arial Narrow", 1, 36)); // NOI18N
-        lblTittleDailyPoint.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTittleDailyPoint.setText("Daily Point");
-        lblTittleDailyPoint.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        lblTitleDailyPoint.setFont(new java.awt.Font("Arial Narrow", 1, 36)); // NOI18N
+        lblTitleDailyPoint.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitleDailyPoint.setText("Daily Point");
+        lblTitleDailyPoint.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        lblIconClock.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
+        lblIconEntryOne.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
 
         lblEntryOne.setText("Entry One:");
 
         lblHourEntryOne.setText("00:00:00");
 
-        lblIconClock1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
+        lblIconOutOne.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
 
         lblOutOne.setText("Out One:");
 
         lblHourOutOne.setText("00:00:00");
 
-        lblIconClock2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
+        lblIconEntryTwo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
 
         lblEntryTwo.setText("Entry Two:");
 
         lblHourEntryTwo.setText("00:00:00");
 
-        lblIconClock3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
+        lblIconOutTwo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
 
         lblOutTwo.setText("Out Two:");
 
@@ -143,35 +143,35 @@ public class FrDailyPoint extends javax.swing.JFrame {
         lblHistory.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         lblHistory.setText("History");
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblTittleDailyPoint, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlDailyPointLayout = new javax.swing.GroupLayout(pnlDailyPoint);
+        pnlDailyPoint.setLayout(pnlDailyPointLayout);
+        pnlDailyPointLayout.setHorizontalGroup(
+            pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(lblTitleDailyPoint, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
+            .addGroup(pnlDailyPointLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addComponent(lblIconClock2)
+                .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(pnlDailyPointLayout.createSequentialGroup()
+                            .addComponent(lblIconEntryTwo)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(lblEntryTwo)
                             .addGap(18, 18, 18)
                             .addComponent(lblHourEntryTwo))
-                        .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addComponent(lblIconClock3)
+                        .addGroup(pnlDailyPointLayout.createSequentialGroup()
+                            .addComponent(lblIconOutTwo)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(lblOutTwo)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lblHourOutTwo))
-                        .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addComponent(lblIconClock1)
+                        .addGroup(pnlDailyPointLayout.createSequentialGroup()
+                            .addComponent(lblIconOutOne)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(lblOutOne)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lblHourOutOne))
-                        .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addComponent(lblIconClock)
+                        .addGroup(pnlDailyPointLayout.createSequentialGroup()
+                            .addComponent(lblIconEntryOne)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(lblEntryOne)
                             .addGap(18, 18, 18)
@@ -179,35 +179,35 @@ public class FrDailyPoint extends javax.swing.JFrame {
                     .addComponent(lblHistory))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        pnlDailyPointLayout.setVerticalGroup(
+            pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDailyPointLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblTittleDailyPoint, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblTitleDailyPoint, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(44, 44, 44)
                 .addComponent(lblHistory)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblIconClock)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblIconEntryOne)
+                    .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(lblEntryOne)
                         .addComponent(lblHourEntryOne)))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblIconClock1)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblIconOutOne)
+                    .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(lblOutOne)
                         .addComponent(lblHourOutOne)))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblIconClock2)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblIconEntryTwo)
+                    .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(lblEntryTwo)
                         .addComponent(lblHourEntryTwo)))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblIconClock3)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblIconOutTwo)
+                    .addGroup(pnlDailyPointLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(lblOutTwo)
                         .addComponent(lblHourOutTwo)))
                 .addGap(16, 16, 16))
@@ -241,7 +241,7 @@ public class FrDailyPoint extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlDailyPoint, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(scrHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -249,7 +249,7 @@ public class FrDailyPoint extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlDailyPoint, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(scrHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -263,7 +263,6 @@ public class FrDailyPoint extends javax.swing.JFrame {
      */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblEntryOne;
     private javax.swing.JLabel lblEntryTwo;
     private javax.swing.JLabel lblHistory;
@@ -271,13 +270,14 @@ public class FrDailyPoint extends javax.swing.JFrame {
     private javax.swing.JLabel lblHourEntryTwo;
     private javax.swing.JLabel lblHourOutOne;
     private javax.swing.JLabel lblHourOutTwo;
-    private javax.swing.JLabel lblIconClock;
-    private javax.swing.JLabel lblIconClock1;
-    private javax.swing.JLabel lblIconClock2;
-    private javax.swing.JLabel lblIconClock3;
+    private javax.swing.JLabel lblIconEntryOne;
+    private javax.swing.JLabel lblIconEntryTwo;
+    private javax.swing.JLabel lblIconOutOne;
+    private javax.swing.JLabel lblIconOutTwo;
     private javax.swing.JLabel lblOutOne;
     private javax.swing.JLabel lblOutTwo;
-    private javax.swing.JLabel lblTittleDailyPoint;
+    private javax.swing.JLabel lblTitleDailyPoint;
+    private javax.swing.JPanel pnlDailyPoint;
     private javax.swing.JScrollPane scrHistory;
     private javax.swing.JTable tblHistory;
     // End of variables declaration//GEN-END:variables

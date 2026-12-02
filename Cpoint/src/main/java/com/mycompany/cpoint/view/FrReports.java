@@ -232,7 +232,7 @@ public class FrReports extends javax.swing.JFrame {
         lblTitleReports = new javax.swing.JLabel();
         btnNextMonth = new javax.swing.JButton();
         lblMonth = new javax.swing.JLabel();
-        btnPreviousMonth1 = new javax.swing.JButton();
+        btnPreviousMonth = new javax.swing.JButton();
         scrHours = new javax.swing.JScrollPane();
         tblHours = new javax.swing.JTable();
         btnTasksReport = new javax.swing.JButton();
@@ -258,10 +258,10 @@ public class FrReports extends javax.swing.JFrame {
         lblMonth.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblMonth.setText("Month");
 
-        btnPreviousMonth1.setText("< Previous");
-        btnPreviousMonth1.addActionListener(new java.awt.event.ActionListener() {
+        btnPreviousMonth.setText("< Previous");
+        btnPreviousMonth.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPreviousMonth1ActionPerformed(evt);
+                btnPreviousMonthActionPerformed(evt);
             }
         });
 
@@ -328,7 +328,7 @@ public class FrReports extends javax.swing.JFrame {
                             .addComponent(scrHours)
                             .addComponent(lblTitleReports, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 626, Short.MAX_VALUE)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addComponent(btnPreviousMonth1)
+                                .addComponent(btnPreviousMonth)
                                 .addGap(18, 18, 18)
                                 .addComponent(lblMonth, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
@@ -351,7 +351,7 @@ public class FrReports extends javax.swing.JFrame {
                 .addGap(28, 28, 28)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNextMonth)
-                    .addComponent(btnPreviousMonth1)
+                    .addComponent(btnPreviousMonth)
                     .addComponent(lblMonth))
                 .addGap(18, 18, 18)
                 .addComponent(scrHours, javax.swing.GroupLayout.PREFERRED_SIZE, 319, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -369,10 +369,10 @@ public class FrReports extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnPreviousMonth1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPreviousMonth1ActionPerformed
+    private void btnPreviousMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPreviousMonthActionPerformed
         selectedMonth = selectedMonth.minusMonths(1);
-        loadReport();// TODO add your handling code here:
-    }//GEN-LAST:event_btnPreviousMonth1ActionPerformed
+        loadReport();
+    }//GEN-LAST:event_btnPreviousMonthActionPerformed
 
     private void btnNextMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextMonthActionPerformed
         selectedMonth = selectedMonth.plusMonths(1);
@@ -403,7 +403,7 @@ public class FrReports extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnExport;
     private javax.swing.JButton btnNextMonth;
-    private javax.swing.JButton btnPreviousMonth1;
+    private javax.swing.JButton btnPreviousMonth;
     private javax.swing.JButton btnProjectsReport;
     private javax.swing.JButton btnTasksReport;
     private javax.swing.JComboBox<String> cmbEmployee;

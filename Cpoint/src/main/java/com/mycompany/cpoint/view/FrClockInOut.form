@@ -52,13 +52,13 @@
                       <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="1" attributes="0">
                               <Component id="btnClockInOut" max="32767" attributes="0"/>
-                              <Component id="lblTittleClockInOut" alignment="0" max="32767" attributes="0"/>
+                              <Component id="lblTitleClockInOut" alignment="0" max="32767" attributes="0"/>
                               <Group type="102" alignment="1" attributes="0">
                                   <Component id="lblIconUser" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="lblNameUser" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblDepartamentUser" min="-2" max="-2" attributes="0"/>
+                                      <Component id="lblDepartmentUser" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace pref="119" max="32767" attributes="0"/>
                                   <Component id="btnMyPunches" min="-2" max="-2" attributes="0"/>
@@ -99,13 +99,13 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="lblTittleClockInOut" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblTitleClockInOut" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <Component id="lblNameUser" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="lblDepartamentUser" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblDepartmentUser" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <Component id="lblIconUser" min="-2" max="-2" attributes="0"/>
                       <Component id="btnMyPunches" alignment="0" min="-2" pref="38" max="-2" attributes="0"/>
@@ -146,12 +146,12 @@
             <Property name="text" type="java.lang.String" value="Rangel Le&#xf4;nidas Silva"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblDepartamentUser">
+        <Component class="javax.swing.JLabel" name="lblDepartmentUser">
           <Properties>
             <Property name="text" type="java.lang.String" value="Information Technology"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblTittleClockInOut">
+        <Component class="javax.swing.JLabel" name="lblTitleClockInOut">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Arial Narrow" size="36" style="1"/>
