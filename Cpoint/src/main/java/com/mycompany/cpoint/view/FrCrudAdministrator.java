@@ -37,6 +37,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
     private JFrame reportsScreen;
     private JFrame passwordRequestsScreen;
     private JFrame feedbackScreen;
+    private JFrame announcementsScreen;
     private ProfileMenu profileMenu;
 
     public FrCrudAdministrator() {
@@ -130,7 +131,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
     private void closeOpenScreens() {
         JFrame[] screens = {userScreen, taskScreen, projectScreen, teamScreen,
             viewTasksScreen, viewProjectsScreen, clockScreen, reportsScreen, passwordRequestsScreen,
-            feedbackScreen};
+            feedbackScreen, announcementsScreen};
 
         for (int i = 0; i < screens.length; i++) {
             if (screens[i] != null) {
@@ -189,6 +190,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         btnReports = new javax.swing.JButton();
         btnPasswordRequests = new javax.swing.JButton();
         btnFeedback = new javax.swing.JButton();
+        btnAnnouncements = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
@@ -475,7 +477,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(lblTodayPunches)
                 .addGap(18, 18, 18)
-                .addComponent(scrTodayPunches, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                .addComponent(scrTodayPunches, javax.swing.GroupLayout.DEFAULT_SIZE, 463, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -569,6 +571,13 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             }
         });
 
+        btnAnnouncements.setText("Announcements");
+        btnAnnouncements.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAnnouncementsActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout pnlPanelCrudLayout = new javax.swing.GroupLayout(pnlPanelCrud);
         pnlPanelCrud.setLayout(pnlPanelCrudLayout);
         pnlPanelCrudLayout.setHorizontalGroup(
@@ -590,7 +599,8 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                             .addComponent(btnClockInOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnReports, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnPasswordRequests, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(btnFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnAnnouncements, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(0, 1, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -621,7 +631,9 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addComponent(btnPasswordRequests)
                 .addGap(18, 18, 18)
                 .addComponent(btnFeedback)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(btnAnnouncements)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnSignOut)
                 .addContainerGap())
         );
@@ -642,9 +654,10 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             .addGroup(pnlMainPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlMainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlPanelCrud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
+                    .addGroup(pnlMainPanelLayout.createSequentialGroup()
+                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addComponent(pnlPanelCrud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -771,7 +784,16 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnFeedbackActionPerformed
 
+    private void btnAnnouncementsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnnouncementsActionPerformed
+        if (isClosed(announcementsScreen)) {
+            announcementsScreen = new FrAnnouncements();
+            announcementsScreen.setLocationRelativeTo(this);
+        }
+        showScreen(announcementsScreen);
+    }//GEN-LAST:event_btnAnnouncementsActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAnnouncements;
     private javax.swing.JButton btnClockInOut;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnFeedback;

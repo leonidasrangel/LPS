@@ -35,6 +35,7 @@ public class FrClockInOut extends javax.swing.JFrame {
     private JFrame viewProjectsScreen;
     private FrDailyPoint dailyPointScreen;
     private JFrame sendFeedbackScreen;
+    private JFrame announcementsScreen;
     private Timer clockTimer;
     private ProfileMenu profileMenu;
 
@@ -100,7 +101,8 @@ public class FrClockInOut extends javax.swing.JFrame {
     }
 
     private void closeOpenScreens() {
-        JFrame[] screens = {viewTasksScreen, viewProjectsScreen, dailyPointScreen, sendFeedbackScreen};
+        JFrame[] screens = {viewTasksScreen, viewProjectsScreen, dailyPointScreen, sendFeedbackScreen,
+            announcementsScreen};
 
         for (int i = 0; i < screens.length; i++) {
             if (screens[i] != null) {
@@ -131,6 +133,7 @@ public class FrClockInOut extends javax.swing.JFrame {
         btnViewProjects = new javax.swing.JButton();
         btnMyPunches = new javax.swing.JButton();
         btnFeedback = new javax.swing.JButton();
+        btnAnnouncements = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -198,14 +201,19 @@ public class FrClockInOut extends javax.swing.JFrame {
             }
         });
 
+        btnAnnouncements.setBackground(new java.awt.Color(153, 255, 204));
+        btnAnnouncements.setForeground(new java.awt.Color(0, 0, 0));
+        btnAnnouncements.setText("Announcements");
+        btnAnnouncements.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAnnouncementsActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout pnlClockInOutLayout = new javax.swing.GroupLayout(pnlClockInOut);
         pnlClockInOut.setLayout(pnlClockInOutLayout);
         pnlClockInOutLayout.setHorizontalGroup(
             pnlClockInOutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClockInOutLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(lblDate)
-                .addGap(128, 128, 128))
             .addGroup(pnlClockInOutLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlClockInOutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -219,7 +227,7 @@ public class FrClockInOut extends javax.swing.JFrame {
                                 .addGroup(pnlClockInOutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblNameUser)
                                     .addComponent(lblDepartamentUser))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 103, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 119, Short.MAX_VALUE)
                                 .addComponent(btnMyPunches)))
                         .addContainerGap())
                     .addGroup(pnlClockInOutLayout.createSequentialGroup()
@@ -230,13 +238,18 @@ public class FrClockInOut extends javax.swing.JFrame {
                         .addComponent(btnSignOut))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClockInOutLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(pnlClockInOutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClockInOutLayout.createSequentialGroup()
-                                .addComponent(lblHour)
-                                .addGap(108, 108, 108))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClockInOutLayout.createSequentialGroup()
-                                .addComponent(btnFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addContainerGap())))))
+                        .addComponent(lblHour)
+                        .addGap(108, 108, 108))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClockInOutLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(lblDate)
+                .addGap(128, 128, 128))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClockInOutLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnAnnouncements)
+                .addGap(18, 18, 18)
+                .addComponent(btnFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         pnlClockInOutLayout.setVerticalGroup(
             pnlClockInOutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -252,7 +265,9 @@ public class FrClockInOut extends javax.swing.JFrame {
                     .addComponent(lblIconUser)
                     .addComponent(btnMyPunches, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlClockInOutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAnnouncements, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 171, Short.MAX_VALUE)
                 .addComponent(lblDate)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -358,7 +373,16 @@ public class FrClockInOut extends javax.swing.JFrame {
         showScreen(sendFeedbackScreen);
     }//GEN-LAST:event_btnFeedbackActionPerformed
 
+    private void btnAnnouncementsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnnouncementsActionPerformed
+        if (isClosed(announcementsScreen)) {
+            announcementsScreen = new FrAnnouncements();
+            announcementsScreen.setLocationRelativeTo(this);
+        }
+        showScreen(announcementsScreen);
+    }//GEN-LAST:event_btnAnnouncementsActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAnnouncements;
     private javax.swing.JButton btnClockInOut;
     private javax.swing.JButton btnFeedback;
     private javax.swing.JButton btnMyPunches;
