@@ -15,6 +15,7 @@
         <class>com.mycompany.cpoint.model.TimeRecord</class>
         <class>com.mycompany.cpoint.model.UserPhoto</class>
         <class>com.mycompany.cpoint.model.PasswordResetRequest</class>
+        <class>com.mycompany.cpoint.model.Feedback</class>
 
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 

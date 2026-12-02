@@ -21,6 +21,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
 
     private static final String UNAVAILABLE = "-";
     private static final String PASSWORD_REQUESTS = "Password requests";
+    private static final String FEEDBACK = "Feedback";
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private final AuthController authController = new AuthController();
@@ -35,6 +36,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
     private JFrame clockScreen;
     private JFrame reportsScreen;
     private JFrame passwordRequestsScreen;
+    private JFrame feedbackScreen;
     private ProfileMenu profileMenu;
 
     public FrCrudAdministrator() {
@@ -68,6 +70,13 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         } else {
             btnPasswordRequests.setText(PASSWORD_REQUESTS);
         }
+
+        long newFeedback = dashboardController.countNewFeedback();
+        if (newFeedback > 0) {
+            btnFeedback.setText(FEEDBACK + " (" + newFeedback + ")");
+        } else {
+            btnFeedback.setText(FEEDBACK);
+        }
     }
 
     private void showTodayPunches(List<TimeRecord> todayPunches) {
@@ -100,6 +109,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         lblNumberTasks.setText(UNAVAILABLE);
         lblNumberWorkingNow.setText(UNAVAILABLE);
         btnPasswordRequests.setText(PASSWORD_REQUESTS);
+        btnFeedback.setText(FEEDBACK);
 
         DefaultTableModel model = (DefaultTableModel) tblTodayPunches.getModel();
         model.setRowCount(0);
@@ -119,7 +129,8 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
 
     private void closeOpenScreens() {
         JFrame[] screens = {userScreen, taskScreen, projectScreen, teamScreen,
-            viewTasksScreen, viewProjectsScreen, clockScreen, reportsScreen, passwordRequestsScreen};
+            viewTasksScreen, viewProjectsScreen, clockScreen, reportsScreen, passwordRequestsScreen,
+            feedbackScreen};
 
         for (int i = 0; i < screens.length; i++) {
             if (screens[i] != null) {
@@ -177,6 +188,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         btnClockInOut = new javax.swing.JButton();
         btnReports = new javax.swing.JButton();
         btnPasswordRequests = new javax.swing.JButton();
+        btnFeedback = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
@@ -550,6 +562,13 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             }
         });
 
+        btnFeedback.setText("Feedback");
+        btnFeedback.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFeedbackActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout pnlPanelCrudLayout = new javax.swing.GroupLayout(pnlPanelCrud);
         pnlPanelCrud.setLayout(pnlPanelCrudLayout);
         pnlPanelCrudLayout.setHorizontalGroup(
@@ -570,7 +589,8 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                             .addComponent(btnSignOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnClockInOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnReports, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnPasswordRequests, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(btnPasswordRequests, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(0, 1, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -599,7 +619,9 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addComponent(btnReports)
                 .addGap(18, 18, 18)
                 .addComponent(btnPasswordRequests)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 41, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(btnFeedback)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
                 .addComponent(btnSignOut)
                 .addContainerGap())
         );
@@ -740,9 +762,19 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         showScreen(passwordRequestsScreen);
     }//GEN-LAST:event_btnPasswordRequestsActionPerformed
 
+    private void btnFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFeedbackActionPerformed
+        if (isClosed(feedbackScreen)) {
+            feedbackScreen = new FrFeedback();
+            feedbackScreen.setLocationRelativeTo(this);
+        }
+        showScreen(feedbackScreen);
+
+    }//GEN-LAST:event_btnFeedbackActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnClockInOut;
     private javax.swing.JButton btnDashboard;
+    private javax.swing.JButton btnFeedback;
     private javax.swing.JButton btnPasswordRequests;
     private javax.swing.JButton btnRegisterProject;
     private javax.swing.JButton btnRegisterTask;

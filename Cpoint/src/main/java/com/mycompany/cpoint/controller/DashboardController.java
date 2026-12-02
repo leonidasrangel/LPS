@@ -8,6 +8,7 @@ package com.mycompany.cpoint.controller;
  *
  * @author Rangel
  */
+import com.mycompany.cpoint.dao.FeedbackDAO;
 import com.mycompany.cpoint.dao.PasswordResetRequestDAO;
 import com.mycompany.cpoint.dao.ProjectDAO;
 import com.mycompany.cpoint.dao.TaskDAO;
@@ -31,6 +32,7 @@ public class DashboardController {
     private final TaskDAO taskDAO = new TaskDAO();
     private final TimeRecordDAO timeRecordDAO = new TimeRecordDAO();
     private final PasswordResetRequestDAO passwordResetRequestDAO = new PasswordResetRequestDAO();
+    private final FeedbackDAO feedbackDAO = new FeedbackDAO();
 
     public long countUsers() throws DatabaseException {
         return userDAO.count();
@@ -50,6 +52,10 @@ public class DashboardController {
 
     public long countPasswordRequests() throws DatabaseException {
         return passwordResetRequestDAO.countPending();
+    }
+
+    public long countNewFeedback() throws DatabaseException {
+        return feedbackDAO.countUnread();
     }
 
     public List<TimeRecord> listTodayPunches() throws DatabaseException {
