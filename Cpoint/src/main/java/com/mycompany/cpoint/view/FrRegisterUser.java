@@ -28,10 +28,12 @@ public class FrRegisterUser extends javax.swing.JFrame {
         initComponents();
         Theme.card(pnlCard);
         Theme.title(lblTitle);
+        Theme.whiteIcon(lblIcon);
         Theme.primary(btnSave);
         cmbRole.setModel(new DefaultComboBoxModel<>(Role.values()));
         cmbWeeklyHours.setModel(new DefaultComboBoxModel<>(WEEKLY_HOURS_OPTIONS));
         tblUsers.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        TablePager.install(tblUsers, "Search by name or username", 1, 2, 4);
         refreshTable();
         clearFields();
         enableFields(false);
@@ -275,7 +277,7 @@ public class FrRegisterUser extends javax.swing.JFrame {
                     .addComponent(txtFirstName)))
             .addGroup(pnlUserFormLayout.createSequentialGroup()
                 .addGroup(pnlUserFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblUserName)
                     .addComponent(lblPassword))
                 .addGap(54, 54, 54)
@@ -464,7 +466,7 @@ public class FrRegisterUser extends javax.swing.JFrame {
                     .addComponent(btnEdit)
                     .addComponent(btnDelete))
                 .addGap(18, 18, 18)
-                .addComponent(scrUsers, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
+                .addComponent(scrUsers, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 

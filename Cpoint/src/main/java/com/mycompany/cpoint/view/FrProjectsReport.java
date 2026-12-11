@@ -23,6 +23,7 @@ public class FrProjectsReport extends javax.swing.JFrame {
         initComponents();
         Theme.card(pnlCard);
         Theme.title(lblTitleProjectsReport);
+        TablePager.install(tblProjectsReport, "Search by project or status", 0, 2);
         loadReport();
         Theme.fitWindow(this);
     }
@@ -117,7 +118,7 @@ public class FrProjectsReport extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblTitleProjectsReport)
                 .addGap(18, 18, 18)
-                .addComponent(scrProjectsReport, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                .addComponent(scrProjectsReport, javax.swing.GroupLayout.DEFAULT_SIZE, 324, Short.MAX_VALUE)
                 .addContainerGap())
         );
 

@@ -60,7 +60,7 @@
                   <Component id="lblTitleFeedback" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="scrFeedback" pref="220" max="32767" attributes="0"/>
+                      <Component id="scrFeedback" pref="304" max="32767" attributes="0"/>
                       <Component id="btnMarkAsRead" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>

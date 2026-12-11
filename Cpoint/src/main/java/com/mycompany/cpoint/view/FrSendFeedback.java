@@ -31,6 +31,7 @@ public class FrSendFeedback extends javax.swing.JFrame {
         Theme.title(lblTitleSendFeedback);
         Theme.subtitle(lblMyFeedback);
         Theme.primary(btnSend);
+        TablePager.install(tblMyFeedback, "Search by category", 1);
         txaMessage.setLineWrap(true);
         txaMessage.setWrapStyleWord(true);
         loadCategories();
@@ -224,7 +225,7 @@ public class FrSendFeedback extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(lblMyFeedback)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(scrMyFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrMyFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 

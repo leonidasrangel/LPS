@@ -26,6 +26,7 @@ public class FrLogin extends javax.swing.JFrame {
         initComponents();
         Theme.card(pnlCard);
         Theme.title(lblTitleLogin);
+        Theme.whiteIcon(lblIcon);
         Theme.link(lblForgotPassword);
         Theme.primary(btnSignIn);
         Theme.fitWindow(this);

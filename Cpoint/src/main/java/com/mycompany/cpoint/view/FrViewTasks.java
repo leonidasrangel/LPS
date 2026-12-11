@@ -25,6 +25,7 @@ public class FrViewTasks extends javax.swing.JFrame {
         initComponents();
         Theme.card(pnlCard);
         Theme.title(lblTitleViewTasks);
+        TablePager.install(tblTasks, "Search by name", 1);
         if (!UserSession.isAdmin()) {
             lblTitleViewTasks.setText("My Tasks");
         }
@@ -119,7 +120,7 @@ public class FrViewTasks extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblTitleViewTasks)
                 .addGap(18, 18, 18)
-                .addComponent(scrTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 360, Short.MAX_VALUE)
+                .addComponent(scrTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 444, Short.MAX_VALUE)
                 .addContainerGap())
         );
 

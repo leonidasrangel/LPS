@@ -33,6 +33,7 @@ public class FrPasswordRequests extends javax.swing.JFrame {
         Theme.title(lblTitlePasswordRequests);
         Theme.primary(btnResetPassword);
         tblRequests.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        TablePager.install(tblRequests, "Search by name or username", 0, 1);
         refreshTable();
         Theme.fitWindow(this);
     }
@@ -222,7 +223,7 @@ public class FrPasswordRequests extends javax.swing.JFrame {
                 .addComponent(lblTitlePasswordRequests)
                 .addGap(18, 18, 18)
                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrRequests, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                    .addComponent(scrRequests, javax.swing.GroupLayout.DEFAULT_SIZE, 324, Short.MAX_VALUE)
                     .addGroup(pnlCardLayout.createSequentialGroup()
                         .addComponent(btnResetPassword)
                         .addGap(18, 18, 18)

@@ -36,8 +36,10 @@ public class FrRegisterTeam extends javax.swing.JFrame {
         initComponents();
         Theme.card(pnlCard);
         Theme.title(lblTitleTeam);
+        Theme.whiteIcon(lblIcon);
         Theme.primary(btnSave);
         tblTeams.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        TablePager.install(tblTeams, "Search by name", 1);
         loadUsers();
         refreshTable();
         clearFields();
@@ -349,7 +351,7 @@ public class FrRegisterTeam extends javax.swing.JFrame {
                 .addGap(30, 30, 30)
                 .addComponent(pnlTeamForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(scrTeams, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                .addComponent(scrTeams, javax.swing.GroupLayout.DEFAULT_SIZE, 284, Short.MAX_VALUE)
                 .addContainerGap())
         );
 

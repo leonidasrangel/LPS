@@ -42,15 +42,22 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
 
     public FrCrudAdministrator() {
         initComponents();
-        Theme.card(pnlCard);
-        Theme.title(lblTitlePanelAdm);
+        Theme.page(pnlCard);
+        Theme.pageTitle(lblTitlePanelAdm);
         Theme.subtitle(lblTodayPunches);
-        Theme.sidebar(pnlPanelCrud);
+        Theme.tableCard(TablePager.install(tblTodayPunches, "Search by name", 0));
+        Theme.sidebar(scrPanelCrud);
+        Theme.whiteIcon(lblIcon);
         Theme.tile(pnlUsers);
         Theme.tile(pnlTasks);
         Theme.tile(pnlProjects);
         Theme.tile(pnlUsersGroup);
         Theme.tile(pnlWorkingNow);
+        Theme.badge(lblIconProjects, Theme.DARK);
+        Theme.badge(lblIconUsersGroup, Theme.INFO);
+        Theme.badge(lblIconUsers, Theme.SUCCESS);
+        Theme.badge(lblIconTask, Theme.PRIMARY);
+        Theme.badge(lblIconWorkingNow, Theme.WARNING);
         Theme.number(lblNumberUsers);
         Theme.number(lblNumberTasks);
         Theme.number(lblNumberProjects);
@@ -61,7 +68,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         Theme.muted(lblCaptionProjects);
         Theme.muted(lblCaptionTeams);
         Theme.muted(lblCaptionWorkingNow);
-        Theme.navigation(btnDashboard);
+        Theme.activeNavigation(btnDashboard);
         Theme.navigation(btnRegisterUser);
         Theme.navigation(btnRegisterTask);
         Theme.navigation(btnRegisterProject);
@@ -211,6 +218,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         lblTodayPunches = new javax.swing.JLabel();
         scrTodayPunches = new javax.swing.JScrollPane();
         tblTodayPunches = new javax.swing.JTable();
+        scrPanelCrud = new javax.swing.JScrollPane();
         pnlPanelCrud = new javax.swing.JPanel();
         lblIcon = new javax.swing.JLabel();
         btnDashboard = new javax.swing.JButton();
@@ -482,7 +490,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(lblTodayPunches)
                 .addGap(18, 18, 18)
-                .addComponent(scrTodayPunches, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                .addComponent(scrTodayPunches, javax.swing.GroupLayout.DEFAULT_SIZE, 344, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -611,34 +619,36 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             .addGroup(pnlPanelCrudLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblIcon)
-                .addGap(40, 40, 40)
+                .addGap(16, 16, 16)
                 .addComponent(btnDashboard)
-                .addGap(76, 76, 76)
+                .addGap(24, 24, 24)
                 .addComponent(btnRegisterUser)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnRegisterTask)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnRegisterProject)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnRegisterTeam)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnViewTasks)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnViewProjects)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnClockInOut)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnReports)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnPasswordRequests)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnFeedback)
-                .addGap(18, 18, 18)
+                .addGap(8, 8, 8)
                 .addComponent(btnAnnouncements)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnSignOut)
                 .addContainerGap())
         );
+
+        scrPanelCrud.setViewportView(pnlPanelCrud);
 
         javax.swing.GroupLayout pnlMainPanelLayout = new javax.swing.GroupLayout(pnlMainPanel);
         pnlMainPanel.setLayout(pnlMainPanelLayout);
@@ -646,7 +656,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
             pnlMainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(pnlPanelCrud, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrPanelCrud, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlDashboard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
@@ -659,7 +669,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                     .addGroup(pnlMainPanelLayout.createSequentialGroup()
                         .addComponent(pnlDashboard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addContainerGap())
-                    .addComponent(pnlPanelCrud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(scrPanelCrud, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)))
         );
 
         javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
@@ -843,6 +853,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
     private javax.swing.JPanel pnlUsers;
     private javax.swing.JPanel pnlUsersGroup;
     private javax.swing.JPanel pnlWorkingNow;
+    private javax.swing.JScrollPane scrPanelCrud;
     private javax.swing.JScrollPane scrTodayPunches;
     private javax.swing.JTable tblTodayPunches;
     // End of variables declaration//GEN-END:variables

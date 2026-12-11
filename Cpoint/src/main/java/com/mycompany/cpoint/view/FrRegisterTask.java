@@ -32,6 +32,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
         Theme.title(lblTitleTask);
         Theme.primary(btnSave);
         tblTasks.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        TablePager.install(tblTasks, "Search by name", 1);
         loadUsers();
         refreshTable();
         clearFields();
@@ -399,7 +400,7 @@ public class FrRegisterTask extends javax.swing.JFrame {
                             .addComponent(btnSave)
                             .addComponent(btnCancel))))
                 .addGap(18, 18, 18)
-                .addComponent(scrTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
+                .addComponent(scrTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
                 .addGap(17, 17, 17))
         );
 

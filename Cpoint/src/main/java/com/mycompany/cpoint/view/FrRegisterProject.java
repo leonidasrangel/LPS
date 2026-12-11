@@ -39,6 +39,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
         Theme.title(lblTitleProject);
         Theme.primary(btnSave);
         tblProjects.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        TablePager.install(tblProjects, "Search by name", 1);
         loadUsers();
         refreshTable();
         clearFields();
@@ -476,7 +477,7 @@ public class FrRegisterProject extends javax.swing.JFrame {
                     .addComponent(btnSave)
                     .addComponent(btnCancel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrProjects, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
+                .addComponent(scrProjects, javax.swing.GroupLayout.DEFAULT_SIZE, 264, Short.MAX_VALUE)
                 .addContainerGap())
         );
 

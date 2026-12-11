@@ -24,6 +24,7 @@ public class FrTasksReport extends javax.swing.JFrame {
         initComponents();
         Theme.card(pnlCard);
         Theme.title(lblTitleTasksReport);
+        TablePager.install(tblTasksReport, "Search by employee", 0);
         loadReport();
         Theme.fitWindow(this);
     }
@@ -118,7 +119,7 @@ public class FrTasksReport extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblTitleTasksReport)
                 .addGap(18, 18, 18)
-                .addComponent(scrTasksReport, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                .addComponent(scrTasksReport, javax.swing.GroupLayout.DEFAULT_SIZE, 344, Short.MAX_VALUE)
                 .addContainerGap())
         );
 

@@ -26,6 +26,8 @@ Equipe: **Rangel Leônidas Silva** e **Erick de Paula Silva**.
 - Atendimento dos pedidos de nova senha, com geração de senha temporária
 - Leitura dos feedbacks e publicação de avisos
 
+**Em todas as tabelas:** campo de busca (por nome na maioria das telas) e paginação de 10 em 10 registros.
+
 ![Diagrama de casos de uso](Caso-de-uso/caso-de-uso-cpoint_1.png)
 
 ---
@@ -36,7 +38,7 @@ Equipe: **Rangel Leônidas Silva** e **Erick de Paula Silva**.
 |---|---|
 | Linguagem | Java 17 |
 | Interface | Swing (telas montadas no NetBeans 24) |
-| Tema visual | FlatLaf 3.7 (paleta e bordas definidas em `view/Theme.java`) |
+| Tema visual | FlatLaf 3.7 com a fonte Roboto, visual inspirado no Material Dashboard (cores, sombras e cabeçalhos em `view/Theme.java`) |
 | Build | Maven |
 | Persistência | JPA com Hibernate 7.4 |
 | Banco de dados | PostgreSQL (driver JDBC 42.7) |

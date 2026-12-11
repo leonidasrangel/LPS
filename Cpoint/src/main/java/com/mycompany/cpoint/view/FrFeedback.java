@@ -32,6 +32,7 @@ public class FrFeedback extends javax.swing.JFrame {
         Theme.subtitle(lblFeedbackMessage);
         Theme.primary(btnMarkAsRead);
         tblFeedback.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        TablePager.install(tblFeedback, "Search by employee", 1);
         txaFeedbackMessage.setEditable(false);
         txaFeedbackMessage.setLineWrap(true);
         txaFeedbackMessage.setWrapStyleWord(true);
@@ -205,7 +206,7 @@ public class FrFeedback extends javax.swing.JFrame {
                 .addComponent(lblTitleFeedback)
                 .addGap(18, 18, 18)
                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
+                    .addComponent(scrFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, 304, Short.MAX_VALUE)
                     .addComponent(btnMarkAsRead))
                 .addGap(18, 18, 18)
                 .addComponent(lblFeedbackMessage)

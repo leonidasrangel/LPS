@@ -32,7 +32,9 @@ public class FrAnnouncements extends javax.swing.JFrame {
         Theme.title(lblTitleAnnouncements);
         Theme.subtitle(lblAnnouncementMessage);
         Theme.primary(btnPublish);
+        Theme.section(pnlPublish);
         tblAnnouncements.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        TablePager.install(tblAnnouncements, "Search by title or author", 1, 2);
         txaAnnouncementMessage.setEditable(false);
         txaAnnouncementMessage.setLineWrap(true);
         txaAnnouncementMessage.setWrapStyleWord(true);
@@ -305,7 +307,7 @@ public class FrAnnouncements extends javax.swing.JFrame {
                 .addComponent(lblTitleAnnouncements)
                 .addGap(18, 18, 18)
                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrAnnouncements, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                    .addComponent(scrAnnouncements, javax.swing.GroupLayout.DEFAULT_SIZE, 284, Short.MAX_VALUE)
                     .addComponent(btnDelete))
                 .addGap(18, 18, 18)
                 .addComponent(lblAnnouncementMessage)

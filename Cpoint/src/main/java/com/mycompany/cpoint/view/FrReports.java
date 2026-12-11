@@ -48,6 +48,7 @@ public class FrReports extends javax.swing.JFrame {
         Theme.title(lblTitleReports);
         Theme.subtitle(lblMonth);
         Theme.primary(btnExport);
+        TablePager.install(tblHours, "Search by employee", 0);
         loadEmployees();
         loadReport();
         Theme.fitWindow(this);
@@ -359,7 +360,7 @@ public class FrReports extends javax.swing.JFrame {
                     .addComponent(btnPreviousMonth)
                     .addComponent(lblMonth))
                 .addGap(18, 18, 18)
-                .addComponent(scrHours, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                .addComponent(scrHours, javax.swing.GroupLayout.DEFAULT_SIZE, 344, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnTasksReport)

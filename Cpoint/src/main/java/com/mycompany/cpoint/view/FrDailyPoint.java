@@ -35,6 +35,7 @@ public class FrDailyPoint extends javax.swing.JFrame {
         Theme.card(pnlCard);
         Theme.title(lblTitleDailyPoint);
         Theme.subtitle(lblHistory);
+        TablePager.install(tblHistory, "Search by date or day", 0, 1);
         refreshData();
         Theme.fitWindow(this);
     }
@@ -254,7 +255,7 @@ public class FrDailyPoint extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(pnlDailyPoint, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 486, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
