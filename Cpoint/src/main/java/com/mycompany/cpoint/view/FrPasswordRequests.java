@@ -29,8 +29,12 @@ public class FrPasswordRequests extends javax.swing.JFrame {
 
     public FrPasswordRequests() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitlePasswordRequests);
+        Theme.primary(btnResetPassword);
         tblRequests.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         refreshTable();
+        Theme.fitWindow(this);
     }
 
     private void refreshTable() {
@@ -142,7 +146,9 @@ public class FrPasswordRequests extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         lblTitlePasswordRequests = new javax.swing.JLabel();
         scrRequests = new javax.swing.JScrollPane();
         tblRequests = new javax.swing.JTable();
@@ -150,9 +156,8 @@ public class FrPasswordRequests extends javax.swing.JFrame {
         btnDismiss = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitlePasswordRequests.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        lblTitlePasswordRequests.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitlePasswordRequests.setText("Password requests");
 
         tblRequests.setModel(new javax.swing.table.DefaultTableModel(
@@ -194,37 +199,43 @@ public class FrPasswordRequests extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTitlePasswordRequests, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(scrRequests, javax.swing.GroupLayout.PREFERRED_SIZE, 467, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlCardLayout.createSequentialGroup()
+                        .addComponent(scrRequests, javax.swing.GroupLayout.DEFAULT_SIZE, 467, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnResetPassword, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnDismiss, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(0, 3, Short.MAX_VALUE)))
+                            .addComponent(btnDismiss, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblTitlePasswordRequests)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrRequests, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrRequests, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                    .addGroup(pnlCardLayout.createSequentialGroup()
                         .addComponent(btnResetPassword)
                         .addGap(18, 18, 18)
                         .addComponent(btnDismiss)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(16, 16, 16, 16);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -242,6 +253,7 @@ public class FrPasswordRequests extends javax.swing.JFrame {
     private javax.swing.JButton btnDismiss;
     private javax.swing.JButton btnResetPassword;
     private javax.swing.JLabel lblTitlePasswordRequests;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JScrollPane scrRequests;
     private javax.swing.JTable tblRequests;
     // End of variables declaration//GEN-END:variables

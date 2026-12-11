@@ -32,7 +32,11 @@ public class FrDailyPoint extends javax.swing.JFrame {
 
     public FrDailyPoint() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleDailyPoint);
+        Theme.subtitle(lblHistory);
         refreshData();
+        Theme.fitWindow(this);
     }
 
     public void refreshData() {
@@ -90,7 +94,9 @@ public class FrDailyPoint extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         pnlDailyPoint = new javax.swing.JPanel();
         lblTitleDailyPoint = new javax.swing.JLabel();
         lblIconEntryOne = new javax.swing.JLabel();
@@ -110,11 +116,9 @@ public class FrDailyPoint extends javax.swing.JFrame {
         tblHistory = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitleDailyPoint.setFont(new java.awt.Font("Arial Narrow", 1, 36)); // NOI18N
-        lblTitleDailyPoint.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleDailyPoint.setText("Daily Point");
-        lblTitleDailyPoint.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         lblIconEntryOne.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
 
@@ -140,7 +144,6 @@ public class FrDailyPoint extends javax.swing.JFrame {
 
         lblHourOutTwo.setText("00:00:00");
 
-        lblHistory.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         lblHistory.setText("History");
 
         javax.swing.GroupLayout pnlDailyPointLayout = new javax.swing.GroupLayout(pnlDailyPoint);
@@ -234,26 +237,30 @@ public class FrDailyPoint extends javax.swing.JFrame {
         });
         scrHistory.setViewportView(tblHistory);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlDailyPoint, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(scrHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                    .addComponent(scrHistory, javax.swing.GroupLayout.DEFAULT_SIZE, 460, Short.MAX_VALUE))
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(pnlDailyPoint, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(scrHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(24, 24, 24, 24);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -277,6 +284,7 @@ public class FrDailyPoint extends javax.swing.JFrame {
     private javax.swing.JLabel lblOutOne;
     private javax.swing.JLabel lblOutTwo;
     private javax.swing.JLabel lblTitleDailyPoint;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JPanel pnlDailyPoint;
     private javax.swing.JScrollPane scrHistory;
     private javax.swing.JTable tblHistory;

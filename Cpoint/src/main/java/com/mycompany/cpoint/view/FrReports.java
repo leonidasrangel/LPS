@@ -44,8 +44,13 @@ public class FrReports extends javax.swing.JFrame {
 
     public FrReports() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleReports);
+        Theme.subtitle(lblMonth);
+        Theme.primary(btnExport);
         loadEmployees();
         loadReport();
+        Theme.fitWindow(this);
     }
 
     private void loadReport() {
@@ -228,7 +233,9 @@ public class FrReports extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         lblTitleReports = new javax.swing.JLabel();
         btnNextMonth = new javax.swing.JButton();
         lblMonth = new javax.swing.JLabel();
@@ -242,9 +249,8 @@ public class FrReports extends javax.swing.JFrame {
         btnExport = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitleReports.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        lblTitleReports.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleReports.setText("Hours Worked");
 
         btnNextMonth.setText("Next >");
@@ -254,7 +260,6 @@ public class FrReports extends javax.swing.JFrame {
             }
         });
 
-        lblMonth.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblMonth.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblMonth.setText("Month");
 
@@ -313,27 +318,27 @@ public class FrReports extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCardLayout.createSequentialGroup()
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(pnlCardLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btnExport))
-                    .addGroup(layout.createSequentialGroup()
+                    .addGroup(pnlCardLayout.createSequentialGroup()
                         .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(scrHours)
                             .addComponent(lblTitleReports, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 626, Short.MAX_VALUE)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlCardLayout.createSequentialGroup()
                                 .addComponent(btnPreviousMonth)
                                 .addGap(18, 18, 18)
                                 .addComponent(lblMonth, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnNextMonth))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlCardLayout.createSequentialGroup()
                                 .addComponent(btnTasksReport)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnProjectsReport)
@@ -343,28 +348,35 @@ public class FrReports extends javax.swing.JFrame {
                                 .addComponent(cmbEmployee, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblTitleReports)
                 .addGap(28, 28, 28)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNextMonth)
                     .addComponent(btnPreviousMonth)
                     .addComponent(lblMonth))
                 .addGap(18, 18, 18)
-                .addComponent(scrHours, javax.swing.GroupLayout.PREFERRED_SIZE, 319, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrHours, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnTasksReport)
                     .addComponent(btnProjectsReport)
                     .addComponent(lblEmployee)
                     .addComponent(cmbEmployee, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(btnExport)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addContainerGap())
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(16, 16, 16, 16);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -410,6 +422,7 @@ public class FrReports extends javax.swing.JFrame {
     private javax.swing.JLabel lblEmployee;
     private javax.swing.JLabel lblMonth;
     private javax.swing.JLabel lblTitleReports;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JScrollPane scrHours;
     private javax.swing.JTable tblHours;
     // End of variables declaration//GEN-END:variables

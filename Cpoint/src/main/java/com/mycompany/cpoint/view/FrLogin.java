@@ -24,6 +24,11 @@ public class FrLogin extends javax.swing.JFrame {
 
     public FrLogin() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleLogin);
+        Theme.link(lblForgotPassword);
+        Theme.primary(btnSignIn);
+        Theme.fitWindow(this);
         setLocationRelativeTo(null);
         getRootPane().setDefaultButton(btnSignIn);
 
@@ -83,7 +88,9 @@ public class FrLogin extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         lblTitleLogin = new javax.swing.JLabel();
         pnlLogin = new javax.swing.JPanel();
         txtEmail = new javax.swing.JTextField();
@@ -96,12 +103,9 @@ public class FrLogin extends javax.swing.JFrame {
         lblIcon = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(255, 255, 255));
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitleLogin.setFont(new java.awt.Font("Arial Narrow", 1, 24)); // NOI18N
-        lblTitleLogin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleLogin.setText("Sign in with credentials");
-        lblTitleLogin.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         lblEmail.setText("Email or username:");
 
@@ -116,9 +120,7 @@ public class FrLogin extends javax.swing.JFrame {
 
         chbRemember.setText("Remember");
 
-        lblForgotPassword.setBackground(new java.awt.Color(153, 153, 153));
-        lblForgotPassword.setForeground(new java.awt.Color(102, 102, 102));
-        lblForgotPassword.setText("forgot password");
+        lblForgotPassword.setText("Forgot password?");
         lblForgotPassword.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblForgotPasswordMouseClicked(evt);
@@ -146,7 +148,7 @@ public class FrLogin extends javax.swing.JFrame {
                             .addGroup(pnlLoginLayout.createSequentialGroup()
                                 .addComponent(chbRemember)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(lblForgotPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(lblForgotPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(pnlLoginLayout.createSequentialGroup()
                                 .addGroup(pnlLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -175,34 +177,37 @@ public class FrLogin extends javax.swing.JFrame {
         );
 
         lblIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/logoTest.jpg"))); // NOI18N
-        lblIcon.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
+                    .addGroup(pnlCardLayout.createSequentialGroup()
                         .addComponent(lblIcon)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(lblTitleLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lblTitleLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblIcon, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addComponent(pnlLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(24, 24, 24, 24);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -249,6 +254,7 @@ public class FrLogin extends javax.swing.JFrame {
     private javax.swing.JLabel lblIcon;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JLabel lblTitleLogin;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JPanel pnlLogin;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JPasswordField txtPassword;

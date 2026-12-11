@@ -23,10 +23,13 @@ public class FrViewTasks extends javax.swing.JFrame {
 
     public FrViewTasks() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleViewTasks);
         if (!UserSession.isAdmin()) {
             lblTitleViewTasks.setText("My Tasks");
         }
         refreshTable();
+        Theme.fitWindow(this);
     }
 
     private void refreshTable() {
@@ -62,15 +65,16 @@ public class FrViewTasks extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         lblTitleViewTasks = new javax.swing.JLabel();
         scrTasks = new javax.swing.JScrollPane();
         tblTasks = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitleViewTasks.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        lblTitleViewTasks.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleViewTasks.setText("Tasks");
 
         tblTasks.setModel(new javax.swing.table.DefaultTableModel(
@@ -98,26 +102,33 @@ public class FrViewTasks extends javax.swing.JFrame {
         });
         scrTasks.setViewportView(tblTasks);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTitleViewTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 784, Short.MAX_VALUE)
                     .addComponent(scrTasks))
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblTitleViewTasks)
                 .addGap(18, 18, 18)
-                .addComponent(scrTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 495, Short.MAX_VALUE)
+                .addComponent(scrTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 360, Short.MAX_VALUE)
                 .addContainerGap())
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(16, 16, 16, 16);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -125,6 +136,7 @@ public class FrViewTasks extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel lblTitleViewTasks;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JScrollPane scrTasks;
     private javax.swing.JTable tblTasks;
     // End of variables declaration//GEN-END:variables

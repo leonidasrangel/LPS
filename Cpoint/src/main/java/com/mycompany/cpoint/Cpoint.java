@@ -11,6 +11,7 @@ import com.mycompany.cpoint.controller.UserController;
 import com.mycompany.cpoint.exception.DatabaseException;
 import com.mycompany.cpoint.model.User;
 import com.mycompany.cpoint.view.FrLogin;
+import com.mycompany.cpoint.view.Theme;
 import java.awt.EventQueue;
 import javax.swing.JOptionPane;
 
@@ -26,6 +27,7 @@ public class Cpoint {
     }
 
     private static void start() {
+        Theme.install();
         try {
             User defaultAdmin = new UserController().createDefaultAdminIfNeeded();
             if (defaultAdmin != null) {

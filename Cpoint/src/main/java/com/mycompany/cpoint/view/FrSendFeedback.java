@@ -27,10 +27,15 @@ public class FrSendFeedback extends javax.swing.JFrame {
 
     public FrSendFeedback() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleSendFeedback);
+        Theme.subtitle(lblMyFeedback);
+        Theme.primary(btnSend);
         txaMessage.setLineWrap(true);
         txaMessage.setWrapStyleWord(true);
         loadCategories();
         refreshMyFeedback();
+        Theme.fitWindow(this);
     }
 
     private void loadCategories() {
@@ -110,7 +115,9 @@ public class FrSendFeedback extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         lblTitleSendFeedback = new javax.swing.JLabel();
         lblCategory = new javax.swing.JLabel();
         cmbCategory = new javax.swing.JComboBox<>();
@@ -124,9 +131,8 @@ public class FrSendFeedback extends javax.swing.JFrame {
         tblMyFeedback = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitleSendFeedback.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        lblTitleSendFeedback.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleSendFeedback.setText("Send feedback");
 
         lblCategory.setText("Category:");
@@ -146,7 +152,6 @@ public class FrSendFeedback extends javax.swing.JFrame {
             }
         });
 
-        lblMyFeedback.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblMyFeedback.setText("My feedback");
 
         tblMyFeedback.setModel(new javax.swing.table.DefaultTableModel(
@@ -174,24 +179,24 @@ public class FrSendFeedback extends javax.swing.JFrame {
         });
         scrMyFeedback.setViewportView(tblMyFeedback);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(scrMyFeedback)
                     .addComponent(lblTitleSendFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
+                    .addGroup(pnlCardLayout.createSequentialGroup()
                         .addComponent(lblCategory)
                         .addGap(18, 18, 18)
                         .addComponent(cmbCategory, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCardLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btnSend))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlCardLayout.createSequentialGroup()
+                        .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblMessage)
                             .addComponent(scrMessage, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(chbAnonymous)
@@ -199,13 +204,13 @@ public class FrSendFeedback extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblTitleSendFeedback)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCategory)
                     .addComponent(cmbCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
@@ -223,6 +228,10 @@ public class FrSendFeedback extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(24, 24, 24, 24);
+        getContentPane().add(pnlCard, gridBagConstraints);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -239,6 +248,7 @@ public class FrSendFeedback extends javax.swing.JFrame {
     private javax.swing.JLabel lblMessage;
     private javax.swing.JLabel lblMyFeedback;
     private javax.swing.JLabel lblTitleSendFeedback;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JScrollPane scrMessage;
     private javax.swing.JScrollPane scrMyFeedback;
     private javax.swing.JTable tblMyFeedback;

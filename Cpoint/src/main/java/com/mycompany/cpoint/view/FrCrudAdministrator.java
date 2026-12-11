@@ -42,7 +42,40 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
 
     public FrCrudAdministrator() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitlePanelAdm);
+        Theme.subtitle(lblTodayPunches);
+        Theme.sidebar(pnlPanelCrud);
+        Theme.tile(pnlUsers);
+        Theme.tile(pnlTasks);
+        Theme.tile(pnlProjects);
+        Theme.tile(pnlUsersGroup);
+        Theme.tile(pnlWorkingNow);
+        Theme.number(lblNumberUsers);
+        Theme.number(lblNumberTasks);
+        Theme.number(lblNumberProjects);
+        Theme.number(lblNumberTeam);
+        Theme.number(lblNumberWorkingNow);
+        Theme.muted(lblCaptionUsers);
+        Theme.muted(lblCaptionTasks);
+        Theme.muted(lblCaptionProjects);
+        Theme.muted(lblCaptionTeams);
+        Theme.muted(lblCaptionWorkingNow);
+        Theme.navigation(btnDashboard);
+        Theme.navigation(btnRegisterUser);
+        Theme.navigation(btnRegisterTask);
+        Theme.navigation(btnRegisterProject);
+        Theme.navigation(btnRegisterTeam);
+        Theme.navigation(btnViewTasks);
+        Theme.navigation(btnViewProjects);
+        Theme.navigation(btnClockInOut);
+        Theme.navigation(btnReports);
+        Theme.navigation(btnPasswordRequests);
+        Theme.navigation(btnFeedback);
+        Theme.navigation(btnAnnouncements);
+        Theme.navigation(btnSignOut);
         profileMenu = new ProfileMenu(this, lblIconUser);
+        Theme.fitWindow(this);
         setLocationRelativeTo(null);
         refreshDashboardQuietly();
 
@@ -148,7 +181,9 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         pnlMainPanel = new javax.swing.JPanel();
         pnlDashboard = new javax.swing.JPanel();
         lblTitlePanelAdm = new javax.swing.JLabel();
@@ -193,27 +228,18 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
         btnAnnouncements = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(255, 255, 255));
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitlePanelAdm.setFont(new java.awt.Font("Arial Narrow", 1, 36)); // NOI18N
-        lblTitlePanelAdm.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitlePanelAdm.setText("Panel Administrator");
-        lblTitlePanelAdm.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         lblIconUser.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblIconUser.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/usuario-do-circulo (3).png"))); // NOI18N
-        lblIconUser.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        pnlUsers.setBackground(new java.awt.Color(204, 204, 204));
-        pnlUsers.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
 
         lblIconUsers.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/usuario-do-circulo (3).png"))); // NOI18N
 
-        lblNumberUsers.setFont(new java.awt.Font("Arial Black", 1, 12)); // NOI18N
-        lblNumberUsers.setForeground(new java.awt.Color(0, 0, 0));
         lblNumberUsers.setText("28");
 
-        lblCaptionUsers.setForeground(new java.awt.Color(51, 51, 51));
         lblCaptionUsers.setText("Users");
 
         javax.swing.GroupLayout pnlUsersLayout = new javax.swing.GroupLayout(pnlUsers);
@@ -243,18 +269,13 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlTasks.setBackground(new java.awt.Color(204, 204, 204));
-        pnlTasks.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         pnlTasks.setAlignmentX(1.0F);
         pnlTasks.setAlignmentY(1.0F);
 
         lblIconTask.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/nota.png"))); // NOI18N
 
-        lblNumberTasks.setFont(new java.awt.Font("Arial Black", 1, 12)); // NOI18N
-        lblNumberTasks.setForeground(new java.awt.Color(0, 0, 0));
         lblNumberTasks.setText("100");
 
-        lblCaptionTasks.setForeground(new java.awt.Color(51, 51, 51));
         lblCaptionTasks.setText("Tasks");
 
         javax.swing.GroupLayout pnlTasksLayout = new javax.swing.GroupLayout(pnlTasks);
@@ -285,18 +306,13 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlProjects.setBackground(new java.awt.Color(204, 204, 204));
-        pnlProjects.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         pnlProjects.setAlignmentX(1.0F);
         pnlProjects.setAlignmentY(1.0F);
 
         lblIconProjects.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/projeto-de-diagrama.png"))); // NOI18N
 
-        lblNumberProjects.setFont(new java.awt.Font("Arial Black", 1, 12)); // NOI18N
-        lblNumberProjects.setForeground(new java.awt.Color(0, 0, 0));
         lblNumberProjects.setText("36");
 
-        lblCaptionProjects.setForeground(new java.awt.Color(51, 51, 51));
         lblCaptionProjects.setText("Projects");
 
         javax.swing.GroupLayout pnlProjectsLayout = new javax.swing.GroupLayout(pnlProjects);
@@ -327,18 +343,13 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlUsersGroup.setBackground(new java.awt.Color(204, 204, 204));
-        pnlUsersGroup.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         pnlUsersGroup.setAlignmentX(1.0F);
         pnlUsersGroup.setAlignmentY(1.0F);
 
         lblIconUsersGroup.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/users-group.png"))); // NOI18N
 
-        lblNumberTeam.setFont(new java.awt.Font("Arial Black", 1, 12)); // NOI18N
-        lblNumberTeam.setForeground(new java.awt.Color(0, 0, 0));
         lblNumberTeam.setText("9");
 
-        lblCaptionTeams.setForeground(new java.awt.Color(51, 51, 51));
         lblCaptionTeams.setText("Teams");
 
         javax.swing.GroupLayout pnlUsersGroupLayout = new javax.swing.GroupLayout(pnlUsersGroup);
@@ -369,18 +380,13 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlWorkingNow.setBackground(new java.awt.Color(204, 204, 204));
-        pnlWorkingNow.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         pnlWorkingNow.setAlignmentX(1.0F);
         pnlWorkingNow.setAlignmentY(1.0F);
 
         lblIconWorkingNow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/relogio-nove.png"))); // NOI18N
 
-        lblNumberWorkingNow.setFont(new java.awt.Font("Arial Black", 1, 12)); // NOI18N
-        lblNumberWorkingNow.setForeground(new java.awt.Color(0, 0, 0));
         lblNumberWorkingNow.setText("100");
 
-        lblCaptionWorkingNow.setForeground(new java.awt.Color(51, 51, 51));
         lblCaptionWorkingNow.setText("Working now");
 
         javax.swing.GroupLayout pnlWorkingNowLayout = new javax.swing.GroupLayout(pnlWorkingNow);
@@ -411,7 +417,6 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        lblTodayPunches.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         lblTodayPunches.setText("Today's punches");
 
         tblTodayPunches.setModel(new javax.swing.table.DefaultTableModel(
@@ -477,15 +482,12 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(lblTodayPunches)
                 .addGap(18, 18, 18)
-                .addComponent(scrTodayPunches, javax.swing.GroupLayout.DEFAULT_SIZE, 463, Short.MAX_VALUE)
+                .addComponent(scrTodayPunches, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        pnlPanelCrud.setBackground(new java.awt.Color(204, 204, 204));
-        pnlPanelCrud.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         lblIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/logoTest.jpg"))); // NOI18N
-        lblIcon.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         btnDashboard.setText("Dashboard");
         btnDashboard.addActionListener(new java.awt.event.ActionListener() {
@@ -660,22 +662,29 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
                     .addComponent(pnlPanelCrud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(pnlMainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(pnlMainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(16, 16, 16, 16);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -825,6 +834,7 @@ public class FrCrudAdministrator extends javax.swing.JFrame {
     private javax.swing.JLabel lblNumberWorkingNow;
     private javax.swing.JLabel lblTitlePanelAdm;
     private javax.swing.JLabel lblTodayPunches;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JPanel pnlDashboard;
     private javax.swing.JPanel pnlMainPanel;
     private javax.swing.JPanel pnlPanelCrud;

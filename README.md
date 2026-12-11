@@ -36,6 +36,7 @@ Equipe: **Rangel Leônidas Silva** e **Erick de Paula Silva**.
 |---|---|
 | Linguagem | Java 17 |
 | Interface | Swing (telas montadas no NetBeans 24) |
+| Tema visual | FlatLaf 3.7 (paleta e bordas definidas em `view/Theme.java`) |
 | Build | Maven |
 | Persistência | JPA com Hibernate 7.4 |
 | Banco de dados | PostgreSQL (driver JDBC 42.7) |
@@ -61,7 +62,7 @@ Cpoint/
 └── src/main/
     ├── java/com/mycompany/cpoint/
     │   ├── Cpoint.java       ponto de entrada (cria o administrador padrão e abre o login)
-    │   ├── view/             telas Swing (JFrame Forms do NetBeans)
+    │   ├── view/             telas Swing (JFrame Forms do NetBeans) e o tema visual (Theme)
     │   ├── controller/       regras de negócio
     │   ├── model/            entidades JPA e objetos dos relatórios
     │   ├── dao/              acesso ao banco (BaseDAO e um DAO por entidade)

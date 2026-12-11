@@ -49,6 +49,7 @@ public class ChangePasswordDialog extends JDialog {
         fieldsPanel.add(txtConfirmPassword);
 
         JButton btnSave = new JButton("Save");
+        Theme.primary(btnSave);
         btnSave.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent evt) {

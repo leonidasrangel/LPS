@@ -45,6 +45,12 @@ public class FrClockInOut extends javax.swing.JFrame {
 
     public FrClockInOut(boolean openedFromPanel) {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleClockInOut);
+        Theme.display(lblHour);
+        Theme.muted(lblDate);
+        Theme.muted(lblDepartmentUser);
+        Theme.primary(btnClockInOut);
         showCurrentUser();
         profileMenu = new ProfileMenu(this, lblIconUser);
         startClock();
@@ -52,6 +58,7 @@ public class FrClockInOut extends javax.swing.JFrame {
             setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             btnSignOut.setVisible(false);
         }
+        Theme.fitWindow(this);
         setLocationRelativeTo(null);
     }
 
@@ -119,7 +126,9 @@ public class FrClockInOut extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         pnlClockInOut = new javax.swing.JPanel();
         lblIconUser = new javax.swing.JLabel();
         lblNameUser = new javax.swing.JLabel();
@@ -136,6 +145,7 @@ public class FrClockInOut extends javax.swing.JFrame {
         btnAnnouncements = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
         lblIconUser.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/cpoint/resources/usuario-do-circulo (3).png"))); // NOI18N
 
@@ -143,13 +153,8 @@ public class FrClockInOut extends javax.swing.JFrame {
 
         lblDepartmentUser.setText("Information Technology");
 
-        lblTitleClockInOut.setFont(new java.awt.Font("Arial Narrow", 1, 36)); // NOI18N
-        lblTitleClockInOut.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleClockInOut.setText("Clock In/Out");
-        lblTitleClockInOut.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        btnClockInOut.setBackground(new java.awt.Color(153, 255, 204));
-        btnClockInOut.setForeground(new java.awt.Color(0, 0, 0));
         btnClockInOut.setText("Clock In / Out");
         btnClockInOut.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -159,7 +164,6 @@ public class FrClockInOut extends javax.swing.JFrame {
 
         lblDate.setText("Wednesday - 30/09/2026");
 
-        lblHour.setFont(new java.awt.Font("Calibri", 0, 48)); // NOI18N
         lblHour.setText("00:00:00");
 
         btnSignOut.setText("Sign out");
@@ -183,8 +187,6 @@ public class FrClockInOut extends javax.swing.JFrame {
             }
         });
 
-        btnMyPunches.setBackground(new java.awt.Color(153, 255, 204));
-        btnMyPunches.setForeground(new java.awt.Color(0, 0, 0));
         btnMyPunches.setText("My Punches");
         btnMyPunches.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -192,8 +194,6 @@ public class FrClockInOut extends javax.swing.JFrame {
             }
         });
 
-        btnFeedback.setBackground(new java.awt.Color(153, 255, 204));
-        btnFeedback.setForeground(new java.awt.Color(0, 0, 0));
         btnFeedback.setText("Feedback");
         btnFeedback.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -201,8 +201,6 @@ public class FrClockInOut extends javax.swing.JFrame {
             }
         });
 
-        btnAnnouncements.setBackground(new java.awt.Color(153, 255, 204));
-        btnAnnouncements.setForeground(new java.awt.Color(0, 0, 0));
         btnAnnouncements.setText("Announcements");
         btnAnnouncements.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -248,7 +246,7 @@ public class FrClockInOut extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnAnnouncements)
                 .addGap(18, 18, 18)
-                .addComponent(btnFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         pnlClockInOutLayout.setVerticalGroup(
@@ -268,7 +266,7 @@ public class FrClockInOut extends javax.swing.JFrame {
                 .addGroup(pnlClockInOutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAnnouncements, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 171, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addComponent(lblDate)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblHour)
@@ -283,22 +281,26 @@ public class FrClockInOut extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(pnlClockInOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(pnlClockInOut, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(24, 24, 24, 24);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -395,6 +397,7 @@ public class FrClockInOut extends javax.swing.JFrame {
     private javax.swing.JLabel lblIconUser;
     private javax.swing.JLabel lblNameUser;
     private javax.swing.JLabel lblTitleClockInOut;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JPanel pnlClockInOut;
     // End of variables declaration//GEN-END:variables
 }

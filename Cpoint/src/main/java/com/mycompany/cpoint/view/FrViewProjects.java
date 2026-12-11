@@ -27,10 +27,13 @@ public class FrViewProjects extends javax.swing.JFrame {
 
     public FrViewProjects() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleViewProjects);
         if (!UserSession.isAdmin()) {
             lblTitleViewProjects.setText("My Projects");
         }
         refreshTable();
+        Theme.fitWindow(this);
     }
 
     private void refreshTable() {
@@ -75,15 +78,16 @@ public class FrViewProjects extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         lblTitleViewProjects = new javax.swing.JLabel();
         scrProjects = new javax.swing.JScrollPane();
         tblProjects = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitleViewProjects.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        lblTitleViewProjects.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleViewProjects.setText("Projects");
 
         tblProjects.setModel(new javax.swing.table.DefaultTableModel(
@@ -111,27 +115,34 @@ public class FrViewProjects extends javax.swing.JFrame {
         });
         scrProjects.setViewportView(tblProjects);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTitleViewProjects, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
+                    .addGroup(pnlCardLayout.createSequentialGroup()
                         .addComponent(scrProjects, javax.swing.GroupLayout.DEFAULT_SIZE, 781, Short.MAX_VALUE)
                         .addContainerGap())))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblTitleViewProjects)
                 .addGap(18, 18, 18)
-                .addComponent(scrProjects, javax.swing.GroupLayout.DEFAULT_SIZE, 606, Short.MAX_VALUE)
+                .addComponent(scrProjects, javax.swing.GroupLayout.DEFAULT_SIZE, 360, Short.MAX_VALUE)
                 .addContainerGap())
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(16, 16, 16, 16);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -139,6 +150,7 @@ public class FrViewProjects extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel lblTitleViewProjects;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JScrollPane scrProjects;
     private javax.swing.JTable tblProjects;
     // End of variables declaration//GEN-END:variables

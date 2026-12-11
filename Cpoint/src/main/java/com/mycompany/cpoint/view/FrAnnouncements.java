@@ -28,6 +28,10 @@ public class FrAnnouncements extends javax.swing.JFrame {
 
     public FrAnnouncements() {
         initComponents();
+        Theme.card(pnlCard);
+        Theme.title(lblTitleAnnouncements);
+        Theme.subtitle(lblAnnouncementMessage);
+        Theme.primary(btnPublish);
         tblAnnouncements.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         txaAnnouncementMessage.setEditable(false);
         txaAnnouncementMessage.setLineWrap(true);
@@ -36,6 +40,7 @@ public class FrAnnouncements extends javax.swing.JFrame {
         txaNewMessage.setWrapStyleWord(true);
         applyPermissions();
         refreshTable();
+        Theme.fitWindow(this);
     }
 
     private void applyPermissions() {
@@ -154,7 +159,9 @@ public class FrAnnouncements extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
+        pnlCard = new javax.swing.JPanel();
         lblTitleAnnouncements = new javax.swing.JLabel();
         scrAnnouncements = new javax.swing.JScrollPane();
         tblAnnouncements = new javax.swing.JTable();
@@ -171,9 +178,8 @@ public class FrAnnouncements extends javax.swing.JFrame {
         btnPublish = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblTitleAnnouncements.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        lblTitleAnnouncements.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitleAnnouncements.setText("Announcements");
 
         tblAnnouncements.setModel(new javax.swing.table.DefaultTableModel(
@@ -213,7 +219,6 @@ public class FrAnnouncements extends javax.swing.JFrame {
             }
         });
 
-        lblAnnouncementMessage.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblAnnouncementMessage.setText("Message:");
 
         txaAnnouncementMessage.setColumns(20);
@@ -273,34 +278,34 @@ public class FrAnnouncements extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlCardLayout = new javax.swing.GroupLayout(pnlCard);
+        pnlCard.setLayout(pnlCardLayout);
+        pnlCardLayout.setHorizontalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlPublish, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblTitleAnnouncements, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
+                    .addGroup(pnlCardLayout.createSequentialGroup()
                         .addComponent(lblAnnouncementMessage)
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlCardLayout.createSequentialGroup()
+                        .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(scrAnnouncements, javax.swing.GroupLayout.DEFAULT_SIZE, 530, Short.MAX_VALUE)
                             .addComponent(scrAnnouncementMessage))
                         .addGap(18, 18, 18)
                         .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+        pnlCardLayout.setVerticalGroup(
+            pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblTitleAnnouncements)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrAnnouncements, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrAnnouncements, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
                     .addComponent(btnDelete))
                 .addGap(18, 18, 18)
                 .addComponent(lblAnnouncementMessage)
@@ -310,6 +315,13 @@ public class FrAnnouncements extends javax.swing.JFrame {
                 .addComponent(pnlPublish, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(16, 16, 16, 16);
+        getContentPane().add(pnlCard, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -334,6 +346,7 @@ public class FrAnnouncements extends javax.swing.JFrame {
     private javax.swing.JLabel lblNewMessage;
     private javax.swing.JLabel lblNewTitle;
     private javax.swing.JLabel lblTitleAnnouncements;
+    private javax.swing.JPanel pnlCard;
     private javax.swing.JPanel pnlPublish;
     private javax.swing.JScrollPane scrAnnouncementMessage;
     private javax.swing.JScrollPane scrAnnouncements;
